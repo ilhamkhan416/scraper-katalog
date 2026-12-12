@@ -37,18 +37,15 @@ chromium.use(stealth);
   const page = await context.newPage();
   const productMap = new Map();
 
-  // Fungsi validasi ketat: pastikan URL adalah foto produk (bukan banner/ikon/kategori)
   const isValidProductImage = (url) => {
     if (!url || !url.startsWith('http')) return false;
     const lower = url.toLowerCase();
-    // Tolak format vektor/ikon & folder non-produk
     if (lower.endsWith('.svg') || lower.includes('data:image')) return false;
     if (/\/(banner|promo|category|categories|icon|logo|slider|ads|payment|bank)\//i.test(lower)) return false;
-    // Prioritaskan URL yang memang dari direktori gambar produk CDN
     return /\/(product|products|plu|item|goods)\//i.test(lower);
   };
 
-  // 1. Tangkap data produk dari API internal (hanya objek yang punya harga & PLU/SKU)
+  // Tangkap data produk dari API internal
   page.on('response', async (response) => {
     const contentType = response.headers()['content-type'] || '';
     if (contentType.includes('application/json')) {
@@ -64,7 +61,6 @@ chromium.use(stealth);
           const keys = Object.keys(obj);
           const nameKey = keys.find((k) => /^(name|title|product_?name|nama|pluName)$/i.test(k));
           const imgKey = keys.find((k) => /^(image|img|thumbnail|photo|gambar|picture|imageUrl|productImage)$/i.test(k));
-          // Pastikan objek API memiliki atribut harga/PLU sebagai ciri khas data produk
           const hasPriceOrPlu = keys.some((k) => /(price|harga|plu|sku|finalPrice|sellingPrice)/i.test(k));
 
           if (nameKey && imgKey && hasPriceOrPlu && typeof obj[nameKey] === 'string' && typeof obj[imgKey] === 'string') {
@@ -86,63 +82,92 @@ chromium.use(stealth);
 
   for (let i = 0; i < urls.length; i++) {
     const currentUrl = urls[i];
-    const beforeCount = productMap.size;
-
-    console.log(`[${i + 1}/${urls.length}] Membuka: ${currentUrl}`);
+    console.log(`\n[${i + 1}/${urls.length}] Membuka kategori: ${currentUrl}`);
     await page.goto(currentUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForTimeout(4000);
     await page.keyboard.press('Escape').catch(() => {});
 
-    // Auto-scroll perlahan agar gambar produk lazy-load muncul
-    await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 350) {
-        window.scrollTo(0, y);
-        await new Promise((r) => setTimeout(r, 300));
-      }
-    });
+    // Otomatis telusuri hingga 10 halaman pagination di dalam kategori ini
+    for (let pageNum = 1; pageNum <= 10; pageNum++) {
+      const beforeCount = productMap.size;
 
-    await page.waitForTimeout(2500);
-
-    // 2. Cadangan DOM: Hanya ambil kartu yang mengandung harga "Rp" & link produk
-    const domItems = await page.evaluate(() => {
-      const results = [];
-      document.querySelectorAll('a[href*="/product/"], [class*="product-card"], [class*="product-item"]').forEach((card) => {
-        const text = card.innerText || '';
-        // Wajib ada tulisan "Rp" di dalam kartu agar banner/kategori tidak ikut
-        if (!/Rp\s?[\d.,]+/i.test(text)) return;
-
-        const img = card.querySelector('img');
-        if (!img) return;
-
-        const src = img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src') || '';
-        if (!src || !src.startsWith('http') || src.toLowerCase().endsWith('.svg')) return;
-
-        let nama = (img.getAttribute('alt') || img.getAttribute('title') || '').trim();
-        if (!nama || nama.length < 4) {
-          const titleEl = card.querySelector('h1, h2, h3, h4, [class*="title"], [class*="name"]');
-          if (titleEl) nama = titleEl.innerText.trim();
-        }
-
-        if (nama && nama.length >= 4) {
-          results.push({ nama: nama.replace(/\s+/g, ' '), gambar: src });
+      // Scroll ke bawah agar semua produk & tombol pagination di bawah terlihat
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 350) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 250));
         }
       });
-      return results;
-    });
+      await page.waitForTimeout(2000);
 
-    domItems.forEach((item) => {
-      if (!productMap.has(item.gambar)) {
-        productMap.set(item.gambar, item);
+      // Cadangan ekstrak dari DOM
+      const domItems = await page.evaluate(() => {
+        const results = [];
+        document.querySelectorAll('a[href*="/product/"], [class*="product-card"], [class*="product-item"]').forEach((card) => {
+          const text = card.innerText || '';
+          if (!/Rp\s?[\d.,]+/i.test(text)) return;
+
+          const img = card.querySelector('img');
+          if (!img) return;
+
+          const src = img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src') || '';
+          if (!src || !src.startsWith('http') || src.toLowerCase().endsWith('.svg')) return;
+
+          let nama = (img.getAttribute('alt') || img.getAttribute('title') || '').trim();
+          if (!nama || nama.length < 4) {
+            const titleEl = card.querySelector('h1, h2, h3, h4, [class*="title"], [class*="name"]');
+            if (titleEl) nama = titleEl.innerText.trim();
+          }
+
+          if (nama && nama.length >= 4) {
+            results.push({ nama: nama.replace(/\s+/g, ' '), gambar: src });
+          }
+        });
+        return results;
+      });
+
+      domItems.forEach((item) => {
+        if (!productMap.has(item.gambar)) {
+          productMap.set(item.gambar, item);
+        }
+      });
+
+      const added = productMap.size - beforeCount;
+      console.log(`  -> Halaman ${pageNum}: +${added} produk bersih (Total: ${productMap.size})`);
+
+      // Klik tombol angka halaman berikutnya (misal "2", "3", dst.) di bagian bawah halaman
+      const nextNum = (pageNum + 1).toString();
+      const hasNext = await page.evaluate((targetPage) => {
+        // Cari semua elemen clickable di area pagination bawah
+        const elements = Array.from(document.querySelectorAll('button, a, li, span, div'));
+        const btn = elements.find((el) => {
+          if (el.children.length > 0) return false;
+          const txt = (el.innerText || '').trim();
+          const rect = el.getBoundingClientRect();
+          // Pastikan elemen terlihat & berada di area pagination (bukan angka harga/berat)
+          return txt === targetPage && rect.width > 15 && rect.width < 80 && rect.height > 15 && rect.height < 80;
+        });
+
+        if (btn) {
+          btn.scrollIntoView({ behavior: 'instant', block: 'center' });
+          btn.click();
+          return true;
+        }
+        return false;
+      }, nextNum);
+
+      if (!hasNext) {
+        console.log(`  -> Sudah sampai halaman terakhir kategori ini.`);
+        break;
       }
-    });
 
-    const added = productMap.size - beforeCount;
-    console.log(`Link ke-${i + 1}: +${added} produk bersih (Total sementara: ${productMap.size})`);
+      await page.waitForTimeout(3500);
+    }
   }
 
   const finalResults = Array.from(productMap.values());
   fs.writeFileSync('katalog-gambar.json', JSON.stringify(finalResults, null, 2));
-  console.log(`Selesai! Total ${finalResults.length} produk bersih tersimpan ke katalog-gambar.json`);
+  console.log(`\nSelesai! Total ${finalResults.length} produk bersih tersimpan ke katalog-gambar.json`);
 
   await browser.close();
 })();
