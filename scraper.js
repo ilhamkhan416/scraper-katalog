@@ -32,7 +32,7 @@ chromium.use(stealth);
   const page = await context.newPage();
   const productMap = new Map();
 
-  // Tangkap data produk dari API internal web jika ada
+  // Tangkap data produk dari API internal Klik Indomaret
   page.on('response', async (response) => {
     const contentType = response.headers()['content-type'] || '';
     if (contentType.includes('application/json')) {
@@ -62,19 +62,15 @@ chromium.use(stealth);
     }
   });
 
+  console.log(`Membuka halaman 1: ${targetUrl}`);
+  await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForTimeout(4000);
+  await page.keyboard.press('Escape').catch(() => {});
+
   for (let currentPage = 1; currentPage <= maxPages; currentPage++) {
-    const urlObj = new URL(targetUrl);
-    urlObj.searchParams.set('page', currentPage.toString());
-    const pageUrl = urlObj.toString();
+    const beforeCount = productMap.size;
 
-    console.log(`Membuka halaman ${currentPage}: ${pageUrl}`);
-    await page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(4000);
-
-    // Tutup popup lokasi/banner jika muncul
-    await page.keyboard.press('Escape').catch(() => {});
-
-    // Auto-scroll agar foto produk lazy-load muncul semua
+    // Auto-scroll perlahan agar semua produk dan tombol pagination di bawah muncul
     await page.evaluate(async () => {
       for (let i = 0; i < document.body.scrollHeight; i += 350) {
         window.scrollTo(0, i);
@@ -84,17 +80,11 @@ chromium.use(stealth);
 
     await page.waitForTimeout(2500);
 
-    // Ambil nama produk & gambar dari DOM
+    // Cadangan ambil dari DOM jika belum tertangkap API
     const domItems = await page.evaluate(() => {
       const results = [];
       document.querySelectorAll('img').forEach((img) => {
-        let src = '';
-        if (img.srcset) {
-          const candidates = img.srcset.split(',').map((s) => s.trim().split(' ')[0]);
-          src = candidates[candidates.length - 1];
-        }
-        src = src || img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src');
-
+        let src = img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src') || '';
         if (!src || !src.startsWith('http')) return;
         const rect = img.getBoundingClientRect();
         if (rect.width > 0 && rect.width < 60) return;
@@ -107,18 +97,13 @@ chromium.use(stealth);
             if (titleEl) nama = titleEl.innerText.trim();
           }
         }
-
         if (nama && nama.length >= 3) {
-          results.push({
-            nama: nama.replace(/\s+/g, ' '),
-            gambar: src
-          });
+          results.push({ nama: nama.replace(/\s+/g, ' '), gambar: src });
         }
       });
       return results;
     });
 
-    const beforeCount = productMap.size;
     domItems.forEach((item) => {
       if (!productMap.has(item.gambar)) {
         productMap.set(item.gambar, item);
@@ -126,21 +111,42 @@ chromium.use(stealth);
     });
 
     const added = productMap.size - beforeCount;
-    console.log(`Halaman ${currentPage}: +${added} produk baru (Total: ${productMap.size})`);
+    console.log(`Halaman ${currentPage}: selesai (Total terkumpul: ${productMap.size})`);
 
-    if (currentPage > 1 && added === 0) {
-      console.log('Tidak ada produk tambahan di halaman ini, berhenti otomatis.');
+    if (currentPage === maxPages) break;
+
+    // Cari & klik tombol angka halaman berikutnya (misal "2", "3", dst.) atau tombol Next
+    const nextPageNum = (currentPage + 1).toString();
+    const clicked = await page.evaluate((nextNum) => {
+      const candidates = Array.from(document.querySelectorAll('button, a, li'));
+      // 1. Cari tombol dengan teks persis angka halaman berikutnya
+      const numBtn = candidates.find((el) => el.innerText && el.innerText.trim() === nextNum && el.offsetParent !== null);
+      if (numBtn) {
+        numBtn.click();
+        return true;
+      }
+      // 2. Cari tombol next/selanjutnya
+      const nextBtn = candidates.find((el) => {
+        const label = (el.getAttribute('aria-label') || el.innerText || '').toLowerCase();
+        return (label.includes('next') || label.includes('selanjutnya') || label === '>') && !el.disabled && el.offsetParent !== null;
+      });
+      if (nextBtn) {
+        nextBtn.click();
+        return true;
+      }
+      return false;
+    }, nextPageNum);
+
+    if (!clicked) {
+      console.log(`Tombol halaman ${nextPageNum} tidak ditemukan, semua halaman sudah diambil.`);
       break;
     }
+
+    console.log(`Pindah ke halaman ${nextPageNum}...`);
+    await page.waitForTimeout(4000);
   }
 
   const finalResults = Array.from(productMap.values());
-
-  if (finalResults.length === 0) {
-    await page.screenshot({ path: 'debug.png', fullPage: true });
-    console.log('Hasil kosong. Cek debug.png di repository.');
-  }
-
   fs.writeFileSync('katalog-gambar.json', JSON.stringify(finalResults, null, 2));
   console.log(`Selesai! Total ${finalResults.length} produk tersimpan ke katalog-gambar.json`);
 
