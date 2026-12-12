@@ -4,7 +4,6 @@ const fs = require('fs');
 
 chromium.use(stealth);
 
-// Helper mengubah slug URL menjadi nama kategori rapi (misal "produk-tepung" -> "Produk Tepung")
 function formatCategoryFromUrl(urlStr) {
   try {
     const pathname = new URL(urlStr).pathname;
@@ -18,12 +17,25 @@ function formatCategoryFromUrl(urlStr) {
   }
 }
 
-// Helper membersihkan teks harga menjadi angka (misal "Rp 6.500" -> 6500)
-function parsePrice(val) {
-  if (typeof val === 'number') return Math.round(val);
-  if (typeof val === 'string') {
-    const digits = val.replace(/[^\d]/g, '');
-    return digits ? parseInt(digits, 10) : 0;
+// Cari angka harga di dalam objek produk (termasuk jika harga bersarang di sub-objek)
+function findPriceDeep(obj, depth = 0) {
+  if (!obj || typeof obj !== 'object' || depth > 3) return 0;
+
+  const priorityKeys = ['finalPrice', 'sellingPrice', 'discountPrice', 'promoPrice', 'hargaPromo', 'netPrice', 'price', 'harga', 'normalPrice', 'basePrice'];
+  for (const key of priorityKeys) {
+    const matchedKey = Object.keys(obj).find((k) => k.toLowerCase() === key.toLowerCase());
+    if (matchedKey !== undefined) {
+      const val = obj[matchedKey];
+      if (typeof val === 'number' && val >= 100) return Math.round(val);
+      if (typeof val === 'string') {
+        const digits = val.replace(/[^\d]/g, '');
+        if (digits && parseInt(digits, 10) >= 100) return parseInt(digits, 10);
+      }
+      if (typeof val === 'object' && val !== null) {
+        const nested = findPriceDeep(val, depth + 1);
+        if (nested > 0) return nested;
+      }
+    }
   }
   return 0;
 }
@@ -70,7 +82,7 @@ function parsePrice(val) {
     return /\/(product|products|plu|item|goods)\//i.test(lower);
   };
 
-  // 1. Tangkap data produk (nama, harga, gambar, kategori) dari API internal
+  // 1. Tangkap data produk dari API internal
   page.on('response', async (response) => {
     const contentType = response.headers()['content-type'] || '';
     if (contentType.includes('application/json')) {
@@ -86,17 +98,14 @@ function parsePrice(val) {
           const keys = Object.keys(obj);
           const nameKey = keys.find((k) => /^(name|title|product_?name|nama|pluName)$/i.test(k));
           const imgKey = keys.find((k) => /^(image|img|thumbnail|photo|gambar|picture|imageUrl|productImage)$/i.test(k));
-          // Prioritaskan harga promo/jual akhir jika ada
-          const priceKey =
-            keys.find((k) => /^(finalPrice|sellingPrice|discountPrice|promoPrice|hargaPromo|netPrice)$/i.test(k)) ||
-            keys.find((k) => /^(price|harga|normalPrice|basePrice)$/i.test(k));
+          const hasPriceOrPlu = keys.some((k) => /(price|harga|plu|sku|finalPrice|sellingPrice)/i.test(k));
 
-          if (nameKey && imgKey && priceKey && typeof obj[nameKey] === 'string' && typeof obj[imgKey] === 'string') {
+          if (nameKey && imgKey && hasPriceOrPlu && typeof obj[nameKey] === 'string' && typeof obj[imgKey] === 'string') {
             const imgUrl = obj[imgKey].trim();
             const prodName = obj[nameKey].trim();
-            const prodPrice = parsePrice(obj[priceKey]);
+            const prodPrice = findPriceDeep(obj);
 
-            if (isValidProductImage(imgUrl) && prodName.length >= 4 && prodPrice > 0) {
+            if (isValidProductImage(imgUrl) && prodName.length >= 4) {
               if (!productMap.has(imgUrl)) {
                 productMap.set(imgUrl, {
                   nama: prodName,
@@ -104,6 +113,8 @@ function parsePrice(val) {
                   gambar: imgUrl,
                   kategori: activeCategory
                 });
+              } else if (prodPrice > 0 && productMap.get(imgUrl).harga === 0) {
+                productMap.get(imgUrl).harga = prodPrice;
               }
             }
           }
@@ -123,7 +134,6 @@ function parsePrice(val) {
     await page.waitForTimeout(4000);
     await page.keyboard.press('Escape').catch(() => {});
 
-    // Coba ambil judul kategori asli dari halaman (h1) jika tersedia
     const pageHeading = await page.evaluate(() => {
       const h1 = document.querySelector('h1');
       return h1 ? h1.innerText.trim() : '';
@@ -143,33 +153,43 @@ function parsePrice(val) {
       });
       await page.waitForTimeout(2000);
 
-      // 2. Cadangan ekstrak dari DOM jika belum tertangkap API
+      // 2. Ekstrak dari DOM: cari gambar produk CDN lalu baca kartu pembungkusnya untuk nama & harga
       const domItems = await page.evaluate((catName) => {
         const results = [];
-        document.querySelectorAll('a[href*="/product/"], [class*="product-card"], [class*="product-item"]').forEach((card) => {
+        document.querySelectorAll('img').forEach((img) => {
+          const src = img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src') || '';
+          if (!src || !src.startsWith('http') || src.toLowerCase().endsWith('.svg')) return;
+          if (!/\/(product|products|plu|item|goods)\//i.test(src.toLowerCase())) return;
+
+          // Naik ke elemen kartu produk terdekat yang memuat teks harga "Rp"
+          let card = img.parentElement;
+          let depth = 0;
+          while (card && depth < 6 && !/Rp\s?[\d.]+/i.test(card.innerText || '')) {
+            card = card.parentElement;
+            depth++;
+          }
+
+          if (!card || !/Rp\s?[\d.]+/i.test(card.innerText || '')) return;
+
           const text = card.innerText || '';
           const priceMatches = text.match(/Rp\s?([\d.]+)/gi);
           if (!priceMatches || priceMatches.length === 0) return;
 
-          // Jika ada 2 harga (harga coret & harga diskon), ambil harga terakhir (harga jual aktif)
+          // Ambil harga jual aktif (angka Rp terakhir di kartu jika ada harga coret)
           const lastPriceStr = priceMatches[priceMatches.length - 1];
           const digits = lastPriceStr.replace(/[^\d]/g, '');
           const harga = digits ? parseInt(digits, 10) : 0;
-          if (!harga) return;
-
-          const img = card.querySelector('img');
-          if (!img) return;
-
-          const src = img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src') || '';
-          if (!src || !src.startsWith('http') || src.toLowerCase().endsWith('.svg')) return;
 
           let nama = (img.getAttribute('alt') || img.getAttribute('title') || '').trim();
           if (!nama || nama.length < 4) {
-            const titleEl = card.querySelector('h1, h2, h3, h4, [class*="title"], [class*="name"]');
-            if (titleEl) nama = titleEl.innerText.trim();
+            const lines = text
+              .split('\n')
+              .map((l) => l.trim())
+              .filter((l) => l.length >= 4 && !/^Rp/i.test(l) && !/^\d+%$/.test(l) && !/^(beli|tambah|\+ keranjang)$/i.test(l));
+            if (lines.length > 0) nama = lines[0];
           }
 
-          if (nama && nama.length >= 4) {
+          if (nama && nama.length >= 4 && harga > 0) {
             results.push({
               nama: nama.replace(/\s+/g, ' '),
               harga,
@@ -184,6 +204,9 @@ function parsePrice(val) {
       domItems.forEach((item) => {
         if (!productMap.has(item.gambar)) {
           productMap.set(item.gambar, item);
+        } else if (productMap.get(item.gambar).harga === 0 && item.harga > 0) {
+          // Lengkapi harga jika item dari API belum memiliki harga
+          productMap.get(item.gambar).harga = item.harga;
         }
       });
 
