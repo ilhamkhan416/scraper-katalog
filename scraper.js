@@ -5,11 +5,16 @@ const fs = require('fs');
 chromium.use(stealth);
 
 (async () => {
-  const targetUrl = process.env.TARGET_URL;
-  const maxPages = parseInt(process.env.MAX_PAGES || '5', 10);
+  const urls = [];
+  for (let i = 1; i <= 10; i++) {
+    const val = (process.env[`URL_${i}`] || '').trim();
+    if (val && val.startsWith('http')) {
+      urls.push(val);
+    }
+  }
 
-  if (!targetUrl) {
-    console.error('URL target belum diisi!');
+  if (urls.length === 0) {
+    console.error('Minimal isi Link Halaman 1!');
     process.exit(1);
   }
 
@@ -32,7 +37,18 @@ chromium.use(stealth);
   const page = await context.newPage();
   const productMap = new Map();
 
-  // Tangkap data produk dari API internal Klik Indomaret
+  // Fungsi validasi ketat: pastikan URL adalah foto produk (bukan banner/ikon/kategori)
+  const isValidProductImage = (url) => {
+    if (!url || !url.startsWith('http')) return false;
+    const lower = url.toLowerCase();
+    // Tolak format vektor/ikon & folder non-produk
+    if (lower.endsWith('.svg') || lower.includes('data:image')) return false;
+    if (/\/(banner|promo|category|categories|icon|logo|slider|ads|payment|bank)\//i.test(lower)) return false;
+    // Prioritaskan URL yang memang dari direktori gambar produk CDN
+    return /\/(product|products|plu|item|goods)\//i.test(lower);
+  };
+
+  // 1. Tangkap data produk dari API internal (hanya objek yang punya harga & PLU/SKU)
   page.on('response', async (response) => {
     const contentType = response.headers()['content-type'] || '';
     if (contentType.includes('application/json')) {
@@ -44,14 +60,20 @@ chromium.use(stealth);
             obj.forEach(extractFromObj);
             return;
           }
-          const nameKey = Object.keys(obj).find((k) => /^(name|title|product_?name|nama|pluName)$/i.test(k));
-          const imgKey = Object.keys(obj).find((k) => /(image|img|thumbnail|photo|gambar|picture|imageUrl)/i.test(k));
 
-          if (nameKey && imgKey && typeof obj[nameKey] === 'string' && typeof obj[imgKey] === 'string') {
-            if (obj[imgKey].startsWith('http') && !productMap.has(obj[imgKey])) {
-              productMap.set(obj[imgKey].trim(), {
-                nama: obj[nameKey].trim(),
-                gambar: obj[imgKey].trim()
+          const keys = Object.keys(obj);
+          const nameKey = keys.find((k) => /^(name|title|product_?name|nama|pluName)$/i.test(k));
+          const imgKey = keys.find((k) => /^(image|img|thumbnail|photo|gambar|picture|imageUrl|productImage)$/i.test(k));
+          // Pastikan objek API memiliki atribut harga/PLU sebagai ciri khas data produk
+          const hasPriceOrPlu = keys.some((k) => /(price|harga|plu|sku|finalPrice|sellingPrice)/i.test(k));
+
+          if (nameKey && imgKey && hasPriceOrPlu && typeof obj[nameKey] === 'string' && typeof obj[imgKey] === 'string') {
+            const imgUrl = obj[imgKey].trim();
+            const prodName = obj[nameKey].trim();
+            if (isValidProductImage(imgUrl) && prodName.length >= 4 && !productMap.has(imgUrl)) {
+              productMap.set(imgUrl, {
+                nama: prodName,
+                gambar: imgUrl
               });
             }
           }
@@ -62,42 +84,46 @@ chromium.use(stealth);
     }
   });
 
-  console.log(`Membuka halaman 1: ${targetUrl}`);
-  await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(4000);
-  await page.keyboard.press('Escape').catch(() => {});
-
-  for (let currentPage = 1; currentPage <= maxPages; currentPage++) {
+  for (let i = 0; i < urls.length; i++) {
+    const currentUrl = urls[i];
     const beforeCount = productMap.size;
 
-    // Auto-scroll perlahan agar semua produk dan tombol pagination di bawah muncul
+    console.log(`[${i + 1}/${urls.length}] Membuka: ${currentUrl}`);
+    await page.goto(currentUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForTimeout(4000);
+    await page.keyboard.press('Escape').catch(() => {});
+
+    // Auto-scroll perlahan agar gambar produk lazy-load muncul
     await page.evaluate(async () => {
-      for (let i = 0; i < document.body.scrollHeight; i += 350) {
-        window.scrollTo(0, i);
+      for (let y = 0; y < document.body.scrollHeight; y += 350) {
+        window.scrollTo(0, y);
         await new Promise((r) => setTimeout(r, 300));
       }
     });
 
     await page.waitForTimeout(2500);
 
-    // Cadangan ambil dari DOM jika belum tertangkap API
+    // 2. Cadangan DOM: Hanya ambil kartu yang mengandung harga "Rp" & link produk
     const domItems = await page.evaluate(() => {
       const results = [];
-      document.querySelectorAll('img').forEach((img) => {
-        let src = img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src') || '';
-        if (!src || !src.startsWith('http')) return;
-        const rect = img.getBoundingClientRect();
-        if (rect.width > 0 && rect.width < 60) return;
+      document.querySelectorAll('a[href*="/product/"], [class*="product-card"], [class*="product-item"]').forEach((card) => {
+        const text = card.innerText || '';
+        // Wajib ada tulisan "Rp" di dalam kartu agar banner/kategori tidak ikut
+        if (!/Rp\s?[\d.,]+/i.test(text)) return;
+
+        const img = card.querySelector('img');
+        if (!img) return;
+
+        const src = img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src') || '';
+        if (!src || !src.startsWith('http') || src.toLowerCase().endsWith('.svg')) return;
 
         let nama = (img.getAttribute('alt') || img.getAttribute('title') || '').trim();
-        if (!nama || nama.length < 3 || /^(image|gambar|banner|logo)$/i.test(nama)) {
-          const card = img.closest('a, [class*="product"], [class*="item"], [class*="card"], li');
-          if (card) {
-            const titleEl = card.querySelector('h1, h2, h3, h4, [class*="title"], [class*="name"], p, span');
-            if (titleEl) nama = titleEl.innerText.trim();
-          }
+        if (!nama || nama.length < 4) {
+          const titleEl = card.querySelector('h1, h2, h3, h4, [class*="title"], [class*="name"]');
+          if (titleEl) nama = titleEl.innerText.trim();
         }
-        if (nama && nama.length >= 3) {
+
+        if (nama && nama.length >= 4) {
           results.push({ nama: nama.replace(/\s+/g, ' '), gambar: src });
         }
       });
@@ -111,44 +137,12 @@ chromium.use(stealth);
     });
 
     const added = productMap.size - beforeCount;
-    console.log(`Halaman ${currentPage}: selesai (Total terkumpul: ${productMap.size})`);
-
-    if (currentPage === maxPages) break;
-
-    // Cari & klik tombol angka halaman berikutnya (misal "2", "3", dst.) atau tombol Next
-    const nextPageNum = (currentPage + 1).toString();
-    const clicked = await page.evaluate((nextNum) => {
-      const candidates = Array.from(document.querySelectorAll('button, a, li'));
-      // 1. Cari tombol dengan teks persis angka halaman berikutnya
-      const numBtn = candidates.find((el) => el.innerText && el.innerText.trim() === nextNum && el.offsetParent !== null);
-      if (numBtn) {
-        numBtn.click();
-        return true;
-      }
-      // 2. Cari tombol next/selanjutnya
-      const nextBtn = candidates.find((el) => {
-        const label = (el.getAttribute('aria-label') || el.innerText || '').toLowerCase();
-        return (label.includes('next') || label.includes('selanjutnya') || label === '>') && !el.disabled && el.offsetParent !== null;
-      });
-      if (nextBtn) {
-        nextBtn.click();
-        return true;
-      }
-      return false;
-    }, nextPageNum);
-
-    if (!clicked) {
-      console.log(`Tombol halaman ${nextPageNum} tidak ditemukan, semua halaman sudah diambil.`);
-      break;
-    }
-
-    console.log(`Pindah ke halaman ${nextPageNum}...`);
-    await page.waitForTimeout(4000);
+    console.log(`Link ke-${i + 1}: +${added} produk bersih (Total sementara: ${productMap.size})`);
   }
 
   const finalResults = Array.from(productMap.values());
   fs.writeFileSync('katalog-gambar.json', JSON.stringify(finalResults, null, 2));
-  console.log(`Selesai! Total ${finalResults.length} produk tersimpan ke katalog-gambar.json`);
+  console.log(`Selesai! Total ${finalResults.length} produk bersih tersimpan ke katalog-gambar.json`);
 
   await browser.close();
 })();
