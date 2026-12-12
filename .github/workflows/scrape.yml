@@ -3,14 +3,45 @@ name: Scrape Katalog Gambar
 on:
   workflow_dispatch:
     inputs:
-      target_url:
-        description: 'Link Katalog Klik Indomaret'
+      url_1:
+        description: 'Link Halaman 1 (Wajib)'
         required: true
         type: string
-      max_pages:
-        description: 'Jumlah halaman maksimal yang di-scrape'
-        required: true
-        default: '5'
+      url_2:
+        description: 'Link Halaman 2 (Opsional)'
+        required: false
+        type: string
+      url_3:
+        description: 'Link Halaman 3 (Opsional)'
+        required: false
+        type: string
+      url_4:
+        description: 'Link Halaman 4 (Opsional)'
+        required: false
+        type: string
+      url_5:
+        description: 'Link Halaman 5 (Opsional)'
+        required: false
+        type: string
+      url_6:
+        description: 'Link Halaman 6 (Opsional)'
+        required: false
+        type: string
+      url_7:
+        description: 'Link Halaman 7 (Opsional)'
+        required: false
+        type: string
+      url_8:
+        description: 'Link Halaman 8 (Opsional)'
+        required: false
+        type: string
+      url_9:
+        description: 'Link Halaman 9 (Opsional)'
+        required: false
+        type: string
+      url_10:
+        description: 'Link Halaman 10 (Opsional)'
+        required: false
         type: string
 
 permissions:
@@ -36,8 +67,16 @@ jobs:
 
       - name: Jalankan Scraper
         env:
-          TARGET_URL: ${{ github.event.inputs.target_url }}
-          MAX_PAGES: ${{ github.event.inputs.max_pages }}
+          URL_1: ${{ github.event.inputs.url_1 }}
+          URL_2: ${{ github.event.inputs.url_2 }}
+          URL_3: ${{ github.event.inputs.url_3 }}
+          URL_4: ${{ github.event.inputs.url_4 }}
+          URL_5: ${{ github.event.inputs.url_5 }}
+          URL_6: ${{ github.event.inputs.url_6 }}
+          URL_7: ${{ github.event.inputs.url_7 }}
+          URL_8: ${{ github.event.inputs.url_8 }}
+          URL_9: ${{ github.event.inputs.url_9 }}
+          URL_10: ${{ github.event.inputs.url_10 }}
         run: node scraper.js
 
       - name: Simpan hasil ke repo
