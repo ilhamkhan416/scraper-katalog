@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       target_url:
-        description: 'Link Katalog Klik Indomaret (contoh: https://www.klikindomaret.com/category/makanan)'
+        description: 'Link Katalog Klik Indomaret'
         required: true
         type: string
       max_pages:
