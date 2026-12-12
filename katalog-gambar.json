@@ -1,0 +1,634 @@
+[
+  {
+    "nama": "Produk Supermarket",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/47184cc2-30b6-4463-acf2-a7791406e0ec"
+  },
+  {
+    "nama": "Kesehatan & Kebersihan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/6da06938-8a2d-4a04-9398-9f648b962c78"
+  },
+  {
+    "nama": "Makanan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/a0cdf55f-7a9c-4902-980d-2e356405d5f0"
+  },
+  {
+    "nama": "Ibu & Anak",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/4eb13224-0742-4109-ba19-2114f8305ad7"
+  },
+  {
+    "nama": "Daging & Olahan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/6d8cfc9c-9852-44e0-aa3e-399bb54f3707"
+  },
+  {
+    "nama": "Minuman",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/2ca4a9c1-9a8f-431e-aa71-640095e61d1c"
+  },
+  {
+    "nama": "Perawatan Diri",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/fcadb6ee-ad28-4b50-b58c-9c328ce5d354"
+  },
+  {
+    "nama": "Makanan Hewan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/b01fe63d-f995-4133-a639-637699720d32"
+  },
+  {
+    "nama": "Dapur & Bahan Masakan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/868c58c2-b07f-4752-8e3b-c70b8c592a37"
+  },
+  {
+    "nama": "Kebutuhan Rumah",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/c79bb641-d8b6-4309-aa32-17bf4ef35c9e"
+  },
+  {
+    "nama": "Perawatan Diri",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/69f63380-847e-4410-934e-6f7b9ef3cc42"
+  },
+  {
+    "nama": "Mata",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/41f240ec-b062-4898-86ef-c89a62e73984"
+  },
+  {
+    "nama": "Alat Kecantikan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/8034938d-a1ee-4599-9eed-ba4bab430e5b"
+  },
+  {
+    "nama": "Bibir",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/7e59e9a0-b7ca-4313-a428-cd4f8a6a5610"
+  },
+  {
+    "nama": "Kapas",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/de311034-0986-4fcf-8560-0107b6b5c599"
+  },
+  {
+    "nama": "Serum",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/e3b8c2ec-b3ae-4a83-ae6d-f36b64048249"
+  },
+  {
+    "nama": "Wajah",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/3dd6ee9e-41cc-4e27-a3a9-a0f38deac72a"
+  },
+  {
+    "nama": "Makanan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/28da44bf-cd7c-4e95-aee9-48c09c3651e6"
+  },
+  {
+    "nama": "Dessert",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/0b16b287-d7ee-4047-a2c9-75e03d4b7684"
+  },
+  {
+    "nama": "Aneka Roti & Kue",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/dcf91fb0-893c-4306-9eef-808f7adfd4cc"
+  },
+  {
+    "nama": "Cemilan & Biskuit",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/31b075e7-e336-44f7-86dd-f09f2f4eacac"
+  },
+  {
+    "nama": "Coklat & Permen",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/c33aa436-ece9-4de2-a67c-b728c2d2ed44"
+  },
+  {
+    "nama": "Es Krim",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/dd44cada-e544-4406-9ac7-5d049a82f60b"
+  },
+  {
+    "nama": "Makanan Instan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/44e8526f-ab02-46c3-b86c-61c9467cdf86"
+  },
+  {
+    "nama": "Sarapan & Selai",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/cf005455-aef7-4421-b040-04ab180b6528"
+  },
+  {
+    "nama": "Dapur & Bahan Masakan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/bfee75ca-f66e-4ca9-a4a1-8c051b2781e4"
+  },
+  {
+    "nama": "Tepung",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/5d6cb80f-e60f-43cc-95bf-0ad062a52c3a"
+  },
+  {
+    "nama": "Minyak",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/e0e76d04-a880-43f6-b526-f6d4bff93fce"
+  },
+  {
+    "nama": "Gula",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/b7e05ba4-d908-4b98-9b73-1d7d699d5d19"
+  },
+  {
+    "nama": "Bahan Masakan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/494f9188-5043-4c7c-aa8d-750abf737d2b"
+  },
+  {
+    "nama": "Beras & Biji-Bijian",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/faf4c2dc-180c-4fe1-adc7-444193b02737"
+  },
+  {
+    "nama": "Kecap & Saus",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/78b59a99-f2ff-4cde-a720-a250eff5f0a5"
+  },
+  {
+    "nama": "Keju & Mentega",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/e8e7d4c1-85ee-44c7-be2d-2dd60dacebb1"
+  },
+  {
+    "nama": "Makanan Beku",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/e1cb0337-8e07-403c-be55-5102f1c5ac39"
+  },
+  {
+    "nama": "Makanan Kaleng",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/3396d23f-6f97-44ad-8808-a5e57260ac98"
+  },
+  {
+    "nama": "Makanan Kering",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/8adc4b05-1b67-45c2-a4e3-2a7acb2d3aa0"
+  },
+  {
+    "nama": "Telur",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/903bba8d-9d38-4752-8fbe-d993deabe287"
+  },
+  {
+    "nama": "Produk Segar",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/4d7d7dd1-1722-42a9-85ab-779fd13f9278"
+  },
+  {
+    "nama": "Sayur",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/87e2a1b2-fd0c-42c2-a7db-c3381a57d427"
+  },
+  {
+    "nama": "Buah",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/39fd6c8a-8ce8-4d1c-8380-3fe90e62be88"
+  },
+  {
+    "nama": "Minuman",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/b89aad33-7148-401b-abd7-be999e86315e"
+  },
+  {
+    "nama": "Minuman Instan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/e7edf1f8-1647-424e-9131-70b935a5dd77"
+  },
+  {
+    "nama": "Minuman Ringan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/b4d4b473-6376-4af8-a2b6-b36f9b037f14"
+  },
+  {
+    "nama": "Air Mineral",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/9490d4d2-5ac3-462b-80fe-f2052a1c3bce"
+  },
+  {
+    "nama": "Jus",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/a2964d75-4d9c-4173-bb92-014c0387b822"
+  },
+  {
+    "nama": "Kopi",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/d822e303-3a73-4b75-99f8-f6de4e053e36"
+  },
+  {
+    "nama": "Susu & Olahan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/492c4737-bd09-416d-82b7-a81433336904"
+  },
+  {
+    "nama": "Teh",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/79932402-8982-48ed-ad74-b475464ef74a"
+  },
+  {
+    "nama": "Ibu & Anak",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/b8e00598-1505-489f-9944-41f16c430038"
+  },
+  {
+    "nama": "Susu & Keperluan Ibu Hamil/Menyusui",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/69816781-07f2-4f30-a347-9d6846c745bc"
+  },
+  {
+    "nama": "Popok Bayi",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/ef4c242d-5ee2-44dc-af71-6f254e27f3fb"
+  },
+  {
+    "nama": "Makanan & Susu Bayi",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/0ac40c1a-48f1-4c0f-9c24-e8d3ed6fb95b"
+  },
+  {
+    "nama": "Perlengkapan Anak",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/1d2a0e14-932f-4244-9496-64bca07e8f37"
+  },
+  {
+    "nama": "Perlengkapan Bayi",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/b3094688-6687-4086-9e4d-41fb85c816a0"
+  },
+  {
+    "nama": "Kesehatan & Kebersihan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/ed75349f-4008-4752-8ece-d35ea5369dc1"
+  },
+  {
+    "nama": "Perawatan Kewanitaan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/a780e6cc-fe05-4e11-82e4-70d194bc0480"
+  },
+  {
+    "nama": "Deodoran",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/6ee0fc9b-020d-469e-9988-c29d43fe8ea2"
+  },
+  {
+    "nama": "Obat & Suplemen",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/c276cd15-b336-4cef-9bc7-eed554aa441f"
+  },
+  {
+    "nama": "Parfum",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/53730423-9278-458e-b3bd-397ffbcbe951"
+  },
+  {
+    "nama": "Peralatan Kesehatan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/7b85c319-cdeb-4260-bc92-c7331da735c3"
+  },
+  {
+    "nama": "Perawatan Badan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/49c63959-b654-4f78-9c6a-5bee4f8e072e"
+  },
+  {
+    "nama": "Perawatan Mulut",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/30df2e79-3dc8-4da7-829f-167147dfb27a"
+  },
+  {
+    "nama": "Perawatan Rambut",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/85c1bed1-2927-4b49-af70-8c93166b222d"
+  },
+  {
+    "nama": "Popok Dewasa",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/321938a2-a2d2-44e7-aee9-34f831dda253"
+  },
+  {
+    "nama": "Kebutuhan Rumah",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/1604e1ab-cce0-4b0d-9de4-028bccb85199"
+  },
+  {
+    "nama": "Air Galon",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/7e661f97-52b5-4557-a798-d0236a6a4ad8"
+  },
+  {
+    "nama": "Gas",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/56b99ce8-b7f6-439e-a744-63acfa7e4d06"
+  },
+  {
+    "nama": "Deterjen",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/36122e2e-50cd-4859-b99f-81a4f014ed97"
+  },
+  {
+    "nama": "Jas Hujan & Payung",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/4ea2e13d-10c4-475b-aa2c-26d11f495081"
+  },
+  {
+    "nama": "Mekanik & Elektrik",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/36785216-874b-4182-884b-3b36a9da079d"
+  },
+  {
+    "nama": "Pembasmi Kuman & Pewangi",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/64638f97-7834-405c-9ccd-4384d060ca9f"
+  },
+  {
+    "nama": "Pembersih",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/b6acc326-41f2-457f-8358-7e7f8a7e984d"
+  },
+  {
+    "nama": "Perlengkapan Peliharaan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/f2ed69e0-993b-43b7-ae9f-0feaf06a53e5"
+  },
+  {
+    "nama": "Perlengkapan Rumah Tangga",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/623c0ae9-2569-47c6-95bd-25bef5a4a24c"
+  },
+  {
+    "nama": "Tisu",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/784791b1-a5d0-45f0-b15e-737f403ea3f4"
+  },
+  {
+    "nama": "Makanan Hewan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/d947f522-1ae4-4071-b68e-fbebe1966cce"
+  },
+  {
+    "nama": "Makanan Kucing",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/7a74a4de-fee2-403d-93f4-183261f65700"
+  },
+  {
+    "nama": "Lainnya",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/6b67bb85-5ce4-48e7-8093-313cf31dbb4b"
+  },
+  {
+    "nama": "Pembayaran Digital",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/8b7a4f0c-8e62-45e7-9113-5e8b998e15ef"
+  },
+  {
+    "nama": "Fashion",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/b3ea0fd0-a310-4856-8f6a-7e36d2fcaac9"
+  },
+  {
+    "nama": "Alat Tulis & Perlengkapan Kantor",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/5fd80c44-f518-4048-b019-9013805b62e9"
+  },
+  {
+    "nama": "Mainan",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/0ac4147d-883d-4cb7-95ed-8892fed3edb1"
+  },
+  {
+    "nama": "Gadget & Elektronik",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/3032b12a-f8d1-4aca-a190-fd0ecb8f773d"
+  },
+  {
+    "nama": "Produk Lainnya",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/fa189a03-93c4-49b4-9615-65e4c6d5c791"
+  },
+  {
+    "nama": "Materai",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/49c827a0-6ba4-4f45-9ec3-46a4958c94f0"
+  },
+  {
+    "nama": "Voucher Fisik",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/category/4bdf89fe-d2f0-4e2c-9b96-48925c533b3b"
+  },
+  {
+    "nama": "Munchy's Sandwich Cracker Lexus Lychee Cream 190g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145320_1.jpg"
+  },
+  {
+    "nama": "Indomaret Giant Double Nori Sweet Butter 6g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145204_1.jpg"
+  },
+  {
+    "nama": "Indomaret Giant Double Nori Sweet Original 6g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145203_1.jpg"
+  },
+  {
+    "nama": "Good Time Milky Matcha Dip Cookies 120.7g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20143861_1.jpg"
+  },
+  {
+    "nama": "Tao Kae Noi Seasoned Laver Smoke BBQ 4g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145274_1.jpg"
+  },
+  {
+    "nama": "Tao Kae Noi Seasoned Laver Himalayan Salt 4g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145276_1.jpg"
+  },
+  {
+    "nama": "Indomaret Brownies Crispy Strawberry Yogurt 35g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145321_1.jpg"
+  },
+  {
+    "nama": "Tini Wini Biti Crackers Nori 57g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145097_1.jpg"
+  },
+  {
+    "nama": "Delbis Lovy Assorted Cookies 216g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20133465_1.jpg"
+  },
+  {
+    "nama": "Mayasi Wafer Crispy Crepes Assorted 100G",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145143_1.jpg"
+  },
+  {
+    "nama": "Iyes Roll N Roll Mini Wafer Roll Neapolitan 150G",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145205_1.jpg"
+  },
+  {
+    "nama": "Iyes Roll N Roll Mini Wafer Roll Festive Edition 150G",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145142_1.jpg"
+  },
+  {
+    "nama": "Indomaret Rumput Laut Panggang Original 2X4.5G",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145115_1.jpg"
+  },
+  {
+    "nama": "Indomaret Corn Bites Cokelat 85G",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145017_1.jpg"
+  },
+  {
+    "nama": "Meiji Biscuit Hello Panda Blueberry Cream 42g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20144775_1.jpg"
+  },
+  {
+    "nama": "Glico Biscuit Pocky B2g1 Chocolate 3x47g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20144776_1.jpg"
+  },
+  {
+    "nama": "Zee Biscuit Susu Salut Swizz Chocolate 62g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20144999_1.jpg"
+  },
+  {
+    "nama": "Indomaret Corn Bites Jagung Bakar 85G",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20145016_1.jpg"
+  },
+  {
+    "nama": "Oreo Special Family Selection 213.2g",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20140008_1.jpg"
+  },
+  {
+    "nama": "Roma Biscuit Sandwichi Chocolate 300G",
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20136760_1.jpg"
+  },
+  {
+    "nama": "Klik Indomaret Logo",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fklik_retail.5523e6c7.png&w=256&q=75"
+  },
+  {
+    "nama": "Munchy's Sandwich Cracker Lexus Lychee Cream 190g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145320_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Indomaret Giant Double Nori Sweet Butter 6g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145204_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Indomaret Giant Double Nori Sweet Original 6g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145203_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Good Time Milky Matcha Dip Cookies 120.7g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20143861_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Tao Kae Noi Seasoned Laver Smoke BBQ 4g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145274_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Tao Kae Noi Seasoned Laver Himalayan Salt 4g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145276_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Indomaret Brownies Crispy Strawberry Yogurt 35g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145321_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Tini Wini Biti Crackers Nori 57g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145097_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Delbis Lovy Assorted Cookies 216g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20133465_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Mayasi Wafer Crispy Crepes Assorted 100G",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145143_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Iyes Roll N Roll Mini Wafer Roll Neapolitan 150G",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145205_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Iyes Roll N Roll Mini Wafer Roll Festive Edition 150G",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145142_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Indomaret Rumput Laut Panggang Original 2X4.5G",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145115_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Indomaret Corn Bites Cokelat 85G",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145017_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Meiji Biscuit Hello Panda Blueberry Cream 42g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20144775_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Glico Biscuit Pocky B2g1 Chocolate 3x47g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20144776_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Zee Biscuit Susu Salut Swizz Chocolate 62g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20144999_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Indomaret Corn Bites Jagung Bakar 85G",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20145016_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Oreo Special Family Selection 213.2g",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20140008_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "Roma Biscuit Sandwichi Chocolate 300G",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20136760_thumb.jpg&w=256&q=75"
+  },
+  {
+    "nama": "ic_tiktok",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fic_tiktok.6f7ac5e1.png&w=32&q=75"
+  },
+  {
+    "nama": "Klik Indomaret Logo",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fklik_retail.5523e6c7.png&w=128&q=75"
+  },
+  {
+    "nama": "ic_secure",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fic_android.ee1c046d.png&w=256&q=75"
+  },
+  {
+    "nama": "ic_secure",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fic_ios.74affacf.png&w=256&q=75"
+  },
+  {
+    "nama": "ic_secure",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fic_secure.79c19033.png&w=256&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fbri.e4183fe0.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fbni.ff729a39.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fbca.71a2ae40.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fshopeepay.d554efc3.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fakulaku.416e90b6.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fgopay.099edf7b.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Findodana.9e7ba64a.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fjeniuspay.c80187b7.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fmandiri.0a8acc22.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fvisa.7d9351eb.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fpermata.01519f94.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fmastercard.b1174328.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fjcb.1f516239.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fisaku.cf7c052f.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Findomaret.fdcbaead.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Flinkaja.e95ccf20.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fbriva.d19ccf93.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fovo.9d03dafd.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fcimb.cc081d59.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fcod.8b12aed7.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fkredivo.4d6f0a94.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Foctopay.05b6f45b.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fspaylater.43cf59c0.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fqris.7e609d7f.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Findopaket.b37caa5c.png&w=96&q=75"
+  },
+  {
+    "nama": "ic-trans",
+    "gambar": "https://www.klikindomaret.com/_next/image?url=https%3A%2F%2Fap-mc.klikindomaret.com%2Fassets-klikidmcore%2F_next%2Fstatic%2Fmedia%2Fidelivery.a211ee41.png&w=96&q=75"
+  }
+]
