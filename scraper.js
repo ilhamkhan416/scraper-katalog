@@ -17,10 +17,8 @@ function formatCategoryFromUrl(urlStr) {
   }
 }
 
-// Cari angka harga di dalam objek produk (termasuk jika harga bersarang di sub-objek)
 function findPriceDeep(obj, depth = 0) {
   if (!obj || typeof obj !== 'object' || depth > 3) return 0;
-
   const priorityKeys = ['finalPrice', 'sellingPrice', 'discountPrice', 'promoPrice', 'hargaPromo', 'netPrice', 'price', 'harga', 'normalPrice', 'basePrice'];
   for (const key of priorityKeys) {
     const matchedKey = Object.keys(obj).find((k) => k.toLowerCase() === key.toLowerCase());
@@ -63,11 +61,14 @@ function findPriceDeep(obj, depth = 0) {
     ]
   });
 
+  // Set koordinat GPS & izin lokasi tepat di Mataram, Lombok
   const context = await browser.newContext({
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     viewport: { width: 1366, height: 768 },
     locale: 'id-ID',
-    timezoneId: 'Asia/Makassar'
+    timezoneId: 'Asia/Makassar',
+    geolocation: { latitude: -8.5833, longitude: 116.1167 },
+    permissions: ['geolocation']
   });
 
   const page = await context.newPage();
@@ -82,7 +83,7 @@ function findPriceDeep(obj, depth = 0) {
     return /\/(product|products|plu|item|goods)\//i.test(lower);
   };
 
-  // 1. Tangkap data produk dari API internal
+  // Tangkap nama lengkap (tanpa terpotong "...") & gambar dari API
   page.on('response', async (response) => {
     const contentType = response.headers()['content-type'] || '';
     if (contentType.includes('application/json')) {
@@ -113,8 +114,9 @@ function findPriceDeep(obj, depth = 0) {
                   gambar: imgUrl,
                   kategori: activeCategory
                 });
-              } else if (prodPrice > 0 && productMap.get(imgUrl).harga === 0) {
-                productMap.get(imgUrl).harga = prodPrice;
+              } else {
+                // Pertahankan nama lengkap dari API
+                productMap.get(imgUrl).nama = prodName;
               }
             }
           }
@@ -124,6 +126,41 @@ function findPriceDeep(obj, depth = 0) {
       } catch (e) {}
     }
   });
+
+  // Buka halaman pertama dulu untuk mengatur lokasi toko ke Mataram
+  console.log('Mengatur lokasi toko ke Mataram...');
+  await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForTimeout(4000);
+
+  // Coba klik pemilih lokasi / alamat di header jika muncul & ketik Mataram
+  try {
+    const locTrigger = page.locator('text=/Kirim ke|Pilih Lokasi|Jakarta|Alamat/i').first();
+    if (await locTrigger.isVisible({ timeout: 3000 })) {
+      await locTrigger.click();
+      await page.waitForTimeout(1500);
+      const searchInput = page.locator('input[placeholder*="Cari"], input[placeholder*="lokasi"], input[placeholder*="kecamatan"], input[type="text"]').first();
+      if (await searchInput.isVisible({ timeout: 3000 })) {
+        await searchInput.fill('Mataram');
+        await page.waitForTimeout(2000);
+        const firstOption = page.locator('text=/Mataram, Nusa Tenggara Barat|Kota Mataram/i').first();
+        if (await firstOption.isVisible({ timeout: 3000 })) {
+          await firstOption.click();
+          await page.waitForTimeout(2000);
+          const confirmBtn = page.locator('button:has-text("Pilih"), button:has-text("Simpan"), button:has-text("Konfirmasi")').first();
+          if (await confirmBtn.isVisible({ timeout: 2000 })) {
+            await confirmBtn.click();
+          }
+          console.log('Lokasi berhasil diatur ke Mataram!');
+          await page.waitForTimeout(3000);
+        }
+      }
+    }
+  } catch (e) {
+    console.log('Menggunakan GPS default Mataram.');
+  }
+
+  // Bersihkan map sementara agar terisi ulang dengan harga wilayah Mataram
+  productMap.clear();
 
   for (let i = 0; i < urls.length; i++) {
     const currentUrl = urls[i];
@@ -153,7 +190,7 @@ function findPriceDeep(obj, depth = 0) {
       });
       await page.waitForTimeout(2000);
 
-      // 2. Ekstrak dari DOM: cari gambar produk CDN lalu baca kartu pembungkusnya untuk nama & harga
+      // Baca harga langsung dari kartu DOM (sumber paling akurat sesuai wilayah layar)
       const domItems = await page.evaluate((catName) => {
         const results = [];
         document.querySelectorAll('img').forEach((img) => {
@@ -161,7 +198,6 @@ function findPriceDeep(obj, depth = 0) {
           if (!src || !src.startsWith('http') || src.toLowerCase().endsWith('.svg')) return;
           if (!/\/(product|products|plu|item|goods)\//i.test(src.toLowerCase())) return;
 
-          // Naik ke elemen kartu produk terdekat yang memuat teks harga "Rp"
           let card = img.parentElement;
           let depth = 0;
           while (card && depth < 6 && !/Rp\s?[\d.]+/i.test(card.innerText || '')) {
@@ -204,8 +240,8 @@ function findPriceDeep(obj, depth = 0) {
       domItems.forEach((item) => {
         if (!productMap.has(item.gambar)) {
           productMap.set(item.gambar, item);
-        } else if (productMap.get(item.gambar).harga === 0 && item.harga > 0) {
-          // Lengkapi harga jika item dari API belum memiliki harga
+        } else if (item.harga > 0) {
+          // Timpa harga dengan harga yang tampil di kartu wilayah Mataram
           productMap.get(item.gambar).harga = item.harga;
         }
       });
@@ -242,7 +278,7 @@ function findPriceDeep(obj, depth = 0) {
 
   const finalResults = Array.from(productMap.values());
   fs.writeFileSync('katalog-gambar.json', JSON.stringify(finalResults, null, 2));
-  console.log(`\nSelesai! Total ${finalResults.length} produk bersih tersimpan ke katalog-gambar.json`);
+  console.log(`\nSelesai! Total ${finalResults.length} produk wilayah Mataram tersimpan ke katalog-gambar.json`);
 
   await browser.close();
 })();
