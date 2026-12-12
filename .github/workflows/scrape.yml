@@ -1,0 +1,49 @@
+name: Scrape Katalog Gambar
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Link Katalog Klik Indomaret (contoh: https://www.klikindomaret.com/category/makanan)'
+        required: true
+        type: string
+      max_pages:
+        description: 'Jumlah halaman maksimal yang di-scrape'
+        required: true
+        default: '5'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: |
+          npm init -y
+          npm install playwright playwright-extra puppeteer-extra-plugin-stealth
+          npx playwright install chromium
+
+      - name: Jalankan Scraper
+        env:
+          TARGET_URL: ${{ github.event.inputs.target_url }}
+          MAX_PAGES: ${{ github.event.inputs.max_pages }}
+        run: node scraper.js
+
+      - name: Simpan hasil ke repo
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add katalog-gambar.json debug.png 2>/dev/null || true
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update katalog gambar"
+          git push
