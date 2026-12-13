@@ -4,8 +4,8 @@ const fs = require('fs');
 
 chromium.use(stealth);
 
-// Hapus otomatis file hasil & screenshot lama sebelum mulai agar selalu bersih
-['katalog-gambar.json', 'debug.png', 'debug-lokasi.png'].forEach((file) => {
+// Hapus otomatis file lama sebelum mulai agar selalu diganti dengan hasil terbaru
+['katalog-gambar.json', 'debug.png', 'debug-lokasi.png', 'debug-lokasi.jpg'].forEach((file) => {
   if (fs.existsSync(file)) fs.unlinkSync(file);
 });
 
@@ -50,13 +50,23 @@ function findPriceDeep(obj, depth = 0) {
 
 async function pickRegion(page, fieldLabel, optionValue) {
   try {
-    const field = page.locator(`text=/^${fieldLabel}/i`).first();
-    await field.click({ timeout: 4000 });
+    const selectIdx = { Provinsi: 0, Kota: 1, Kecamatan: 2, Kelurahan: 3 }[fieldLabel] ?? 0;
+    const selects = page.locator('select:visible');
+    if ((await selects.count()) > selectIdx) {
+      await selects.nth(selectIdx).selectOption({ label: optionValue });
+      await page.waitForTimeout(1500);
+      return true;
+    }
+
+    const placeholderRegex = new RegExp(`Pilih ${fieldLabel}|${fieldLabel}`, 'i');
+    const trigger = page.locator(`text=${placeholderRegex}`).last();
+    await trigger.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+    await trigger.click({ force: true, timeout: 4000 });
     await page.waitForTimeout(1500);
 
     const option = page.locator(`text=/^${optionValue}$/i`).last();
     await option.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-    await option.click({ timeout: 4000 });
+    await option.click({ force: true, timeout: 4000 });
     await page.waitForTimeout(1500);
     return true;
   } catch (e) {
@@ -163,16 +173,15 @@ async function pickRegion(page, fieldLabel, optionValue) {
   try {
     const jakartaBtn = page.locator('text="Jakarta"').first();
     if (await jakartaBtn.isVisible({ timeout: 4000 })) {
-      await jakartaBtn.click();
+      await jakartaBtn.click({ force: true });
       console.log('1. Tombol "Jakarta" diklik...');
       await page.waitForTimeout(2000);
 
-      // Klik tombol "Pilih Lokasi" di dalam modal Alamat Pengiriman
       const pilihLokasiBtn = page.locator('text="Pilih Lokasi"').first();
       if (await pilihLokasiBtn.isVisible({ timeout: 3000 })) {
-        await pilihLokasiBtn.click();
+        await pilihLokasiBtn.click({ force: true });
         console.log('2. Tombol "Pilih Lokasi" diklik...');
-        await page.waitForTimeout(2000);
+        await page.waitForTimeout(2500);
       }
 
       const pilihWilayahText = page.locator('text=/Pilih Wilayah/i').first();
@@ -188,7 +197,7 @@ async function pickRegion(page, fieldLabel, optionValue) {
 
         const useBtn = page.locator('button:has-text("Gunakan Wilayah")').first();
         if (await useBtn.isVisible({ timeout: 3000 })) {
-          await useBtn.click();
+          await useBtn.click({ force: true });
           console.log('4. Tombol "Gunakan Wilayah" diklik! Menunggu harga Mataram dimuat...');
           await page.waitForTimeout(4500);
         }
@@ -200,6 +209,8 @@ async function pickRegion(page, fieldLabel, optionValue) {
     console.log('Info pilih wilayah:', e.message);
   }
 
+  // Simpan screenshot debug-lokasi.png terbaru setelah proses pemilihan wilayah
+  await page.screenshot({ path: 'debug-lokasi.png' });
   isReadyToCollect = true;
 
   // TAHAP 2: Ambil semua kategori & halaman
