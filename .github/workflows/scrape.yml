@@ -59,6 +59,10 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Bersihkan file lama sebelum mulai
+        run: |
+          rm -f katalog-gambar.json debug.png debug-lokasi.png
+
       - name: Install Dependencies
         run: |
           npm init -y
@@ -79,11 +83,11 @@ jobs:
           URL_10: ${{ github.event.inputs.url_10 }}
         run: node scraper.js
 
-      - name: Simpan hasil ke repo
+      - name: Simpan hasil bersih ke repo
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -f katalog-gambar.json debug-lokasi.png 2>/dev/null || true
+          git add -A
           if [ -n "$(git status --porcelain)" ]; then
             git commit -m "Update katalog gambar"
             git push
