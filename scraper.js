@@ -48,27 +48,6 @@ function findPriceDeep(obj, depth = 0) {
   return 0;
 }
 
-// Helper: klik kotak "Please choose" yang muncul berurutan, lalu pilih opsi wilayahnya
-async function selectPleaseChoose(page, stepName, optionValue) {
-  try {
-    // 1. Klik kotak dropdown "Please choose" yang sedang tampil
-    const chooseBox = page.locator('text="Please choose"').last();
-    await chooseBox.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-    await chooseBox.click({ force: true, timeout: 4000 });
-    await page.waitForTimeout(1500);
-
-    // 2. Pilih opsi wilayah dari daftar yang terbuka (misal "Nusa Tenggara Barat")
-    const option = page.locator(`text=/^${optionValue}$/i`).last();
-    await option.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-    await option.click({ force: true, timeout: 4000 });
-    await page.waitForTimeout(1800);
-    return true;
-  } catch (e) {
-    console.log(`Gagal pilih ${stepName} -> ${optionValue}: ${e.message.split('\n')[0]}`);
-    return false;
-  }
-}
-
 (async () => {
   const urls = [];
   for (let i = 1; i <= 10; i++) {
@@ -92,6 +71,7 @@ async function selectPleaseChoose(page, stepName, optionValue) {
     ]
   });
 
+  // Set koordinat GPS tepat di Mataram (Kebon Jaya / Mataram Timur) + izin lokasi aktif
   const context = await browser.newContext({
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     viewport: { width: 1366, height: 768 },
@@ -159,8 +139,8 @@ async function selectPleaseChoose(page, stepName, optionValue) {
     }
   });
 
-  // TAHAP 1: Klik "Jakarta" -> "Pilih Lokasi" -> 4x klik "Please choose" berurutan
-  console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> Kota Mataram...');
+  // TAHAP 1: Klik "Jakarta" -> Klik "Pilih Lokasi" -> Klik "Gunakan lokasi saat ini"
+  console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> GPS Mataram...');
   await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(5000);
 
@@ -175,27 +155,23 @@ async function selectPleaseChoose(page, stepName, optionValue) {
       if (await pilihLokasiBtn.isVisible({ timeout: 3000 })) {
         await pilihLokasiBtn.click({ force: true });
         console.log('2. Tombol "Pilih Lokasi" diklik...');
-        await page.waitForTimeout(2500);
+        await page.waitForTimeout(2000);
       }
 
-      const s1 = await selectPleaseChoose(page, 'Provinsi', 'Nusa Tenggara Barat');
-      const s2 = await selectPleaseChoose(page, 'Kota', 'Kota Mataram');
-      const s3 = await selectPleaseChoose(page, 'Kecamatan', 'Mataram');
-      const s4 = await selectPleaseChoose(page, 'Kelurahan', 'Mataram Timur');
-      console.log(`3. Status pilih wilayah -> Provinsi:${s1}, Kota:${s2}, Kecamatan:${s3}, Kelurahan:${s4}`);
-
-      const useBtn = page.locator('button:has-text("Gunakan Wilayah")').first();
-      if (await useBtn.isVisible({ timeout: 3000 })) {
-        await useBtn.click({ force: true });
-        console.log('4. Tombol "Gunakan Wilayah" diklik! Menunggu harga Mataram dimuat...');
-        await page.waitForTimeout(4500);
+      const gpsBtn = page.locator('text="Gunakan lokasi saat ini"').first();
+      if (await gpsBtn.isVisible({ timeout: 4000 })) {
+        await gpsBtn.click({ force: true });
+        console.log('3. Tombol "Gunakan lokasi saat ini" diklik! Menunggu reload area Mataram...');
+        await page.waitForTimeout(5000);
+      } else {
+        console.log('Tombol "Gunakan lokasi saat ini" tidak ditemukan.');
       }
     }
   } catch (e) {
-    console.log('Info pilih wilayah:', e.message);
+    console.log('Info lokasi GPS:', e.message);
   }
 
-  // Simpan screenshot debug-lokasi.png terbaru setelah pemilihan wilayah selesai
+  // Simpan screenshot debug-lokasi.png terbaru untuk memastikan Area berubah ke Mataram/Kebon Jaya
   await page.screenshot({ path: 'debug-lokasi.png' });
   isReadyToCollect = true;
 
