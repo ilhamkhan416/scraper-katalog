@@ -5,12 +5,11 @@ const path = require('path');
 
 chromium.use(stealth);
 
-// Hapus file debug sementara agar tidak menumpuk
+// Hapus file debug sementara agar selalu terganti dengan versi terbaru
 ['debug.png', 'debug-lokasi.png', 'debug-lokasi.jpg'].forEach((file) => {
   if (fs.existsSync(file)) fs.unlinkSync(file);
 });
 
-// Tentukan nama file otomatis berikutnya (1.json, 2.json, 3.json, dst.) di folder "hasil"
 function getNextOutputFile() {
   const dir = 'hasil';
   if (!fs.existsSync(dir)) {
@@ -36,7 +35,6 @@ function formatCategoryFromUrl(urlStr) {
         .trim()
         .replace(/\b\w/g, (char) => char.toUpperCase());
     }
-
     const segments = parsed.pathname.split('/').filter(Boolean);
     const lastSegment = segments[segments.length - 1] || 'Umum';
     return lastSegment
@@ -73,14 +71,13 @@ function findPriceDeep(obj, depth = 0) {
   return 0;
 }
 
-// Helper tangguh untuk menutup popup verifikasi usia 21+ ("Setuju dan Lanjutkan")
-async function handleAgeVerification(page, waitMs = 5000) {
+async function handleAgeVerification(page, waitMs = 6000) {
   try {
-    const agreeBtn = page.getByText('Setuju dan Lanjutkan', { exact: false }).first();
+    const agreeBtn = page.locator('button:has-text("Setuju dan Lanjutkan"), text="Setuju dan Lanjutkan"').first();
     if (await agreeBtn.isVisible({ timeout: waitMs })) {
       await agreeBtn.click({ force: true });
       console.log('Popup usia 21+ disetujui ("Setuju dan Lanjutkan" diklik).');
-      await page.waitForTimeout(3500);
+      await page.waitForTimeout(4500);
       return true;
     }
   } catch (e) {}
@@ -180,10 +177,13 @@ async function handleAgeVerification(page, waitMs = 5000) {
     }
   });
 
-  // TAHAP 1: Buka beranda dulu untuk setting GPS Mataram agar tidak terhalang popup 21+
+  // TAHAP 1: Buka halaman kategori untuk setting GPS Mataram
   console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> GPS Mataram...');
-  await page.goto('https://www.klikindomaret.com', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(4500);
+  await page.goto('https://www.klikindomaret.com/xpress/category/makanan/buah-dessert', {
+    waitUntil: 'domcontentloaded',
+    timeout: 60000
+  });
+  await page.waitForTimeout(5000);
 
   try {
     const jakartaBtn = page.locator('text="Jakarta"').first();
@@ -210,17 +210,26 @@ async function handleAgeVerification(page, waitMs = 5000) {
 
   isReadyToCollect = true;
 
-  // TAHAP 2: Ambil semua kategori / hasil pencarian & halaman
+  // TAHAP 2: Buka langsung URL yang dimasukkan (dengan referer Google agar halaman rokok terbuka)
   for (let i = 0; i < urls.length; i++) {
     const currentUrl = urls[i];
     activeCategory = formatCategoryFromUrl(currentUrl);
 
     console.log(`\n[${i + 1}/${urls.length}] Membuka "${activeCategory}": ${currentUrl}`);
-    await page.goto(currentUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(4500);
+    await page.goto(currentUrl, {
+      waitUntil: 'domcontentloaded',
+      referer: 'https://www.google.com/',
+      timeout: 60000
+    });
+    await page.waitForTimeout(5000);
 
-    // Setujui popup usia 21+ jika muncul pada halaman rokok / dewasa
+    // Setujui popup usia 21+ jika muncul
     await handleAgeVerification(page, 6000);
+
+    // Simpan debug-lokasi.png pada link pertama agar terlihat kondisi halaman setelah popup 21+
+    if (i === 0) {
+      await page.screenshot({ path: 'debug-lokasi.png' });
+    }
 
     const pageHeading = await page.evaluate(() => {
       const h1 = document.querySelector('h1');
@@ -230,10 +239,9 @@ async function handleAgeVerification(page, waitMs = 5000) {
       activeCategory = pageHeading;
     }
 
-    for (let pageNum = 1; pageNum <= 10; pageNum++) {
+    for (let pageNum = 1; pageNum <= 15; pageNum++) {
       const beforeCount = productMap.size;
 
-      // Pastikan tidak ada popup 21+ yang masih menghalangi sebelum scroll
       await handleAgeVerification(page, 1500);
 
       await page.evaluate(async () => {
