@@ -25,6 +25,16 @@ function getNextOutputFile() {
   return path.join(dir, `${nextNum}.json`);
 }
 
+function cleanTargetUrl(urlStr) {
+  try {
+    const parsed = new URL(urlStr);
+    parsed.searchParams.delete('srsltid');
+    return parsed.toString();
+  } catch (e) {
+    return urlStr;
+  }
+}
+
 function formatCategoryFromUrl(urlStr) {
   try {
     const parsed = new URL(urlStr);
@@ -73,15 +83,30 @@ function findPriceDeep(obj, depth = 0) {
 
 async function handleAgeVerification(page, waitMs = 6000) {
   try {
-    const agreeBtn = page.locator('button:has-text("Setuju dan Lanjutkan"), text="Setuju dan Lanjutkan"').first();
+    const agreeBtn = page.locator('button:has-text("Setuju dan Lanjutkan"), text=/Setuju dan Lanjutkan/i').first();
     if (await agreeBtn.isVisible({ timeout: waitMs })) {
       await agreeBtn.click({ force: true });
       console.log('Popup usia 21+ disetujui ("Setuju dan Lanjutkan" diklik).');
-      await page.waitForTimeout(4500);
+      await page.waitForTimeout(3000);
       return true;
     }
   } catch (e) {}
   return false;
+}
+
+// Tunggu sampai skeleton abu-abu hilang dan harga produk ("Rp") muncul di layar
+async function waitForProductsLoaded(page, maxWaitMs = 20000) {
+  try {
+    await page.waitForFunction(
+      () => /Rp\s?[\d.]+/.test(document.body.innerText || ''),
+      { timeout: maxWaitMs }
+    );
+    await page.waitForTimeout(1500);
+    return true;
+  } catch (e) {
+    console.log('Peringatan: Produk belum selesai loading setelah 20 detik.');
+    return false;
+  }
 }
 
 (async () => {
@@ -89,7 +114,7 @@ async function handleAgeVerification(page, waitMs = 6000) {
   for (let i = 1; i <= 10; i++) {
     const val = (process.env[`URL_${i}`] || '').trim();
     if (val && val.startsWith('http')) {
-      urls.push(val);
+      urls.push(cleanTargetUrl(val));
     }
   }
 
@@ -177,7 +202,7 @@ async function handleAgeVerification(page, waitMs = 6000) {
     }
   });
 
-  // TAHAP 1: Buka halaman kategori untuk setting GPS Mataram
+  // TAHAP 1: Setting GPS Mataram
   console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> GPS Mataram...');
   await page.goto('https://www.klikindomaret.com/xpress/category/makanan/buah-dessert', {
     waitUntil: 'domcontentloaded',
@@ -210,7 +235,7 @@ async function handleAgeVerification(page, waitMs = 6000) {
 
   isReadyToCollect = true;
 
-  // TAHAP 2: Buka langsung URL yang dimasukkan (dengan referer Google agar halaman rokok terbuka)
+  // TAHAP 2: Ambil semua kategori / halaman pencarian
   for (let i = 0; i < urls.length; i++) {
     const currentUrl = urls[i];
     activeCategory = formatCategoryFromUrl(currentUrl);
@@ -221,12 +246,13 @@ async function handleAgeVerification(page, waitMs = 6000) {
       referer: 'https://www.google.com/',
       timeout: 60000
     });
-    await page.waitForTimeout(5000);
+    await page.waitForTimeout(3000);
 
-    // Setujui popup usia 21+ jika muncul
     await handleAgeVerification(page, 6000);
 
-    // Simpan debug-lokasi.png pada link pertama agar terlihat kondisi halaman setelah popup 21+
+    // Tunggu sampai skeleton loading selesai dan harga produk muncul
+    await waitForProductsLoaded(page, 20000);
+
     if (i === 0) {
       await page.screenshot({ path: 'debug-lokasi.png' });
     }
@@ -242,7 +268,8 @@ async function handleAgeVerification(page, waitMs = 6000) {
     for (let pageNum = 1; pageNum <= 15; pageNum++) {
       const beforeCount = productMap.size;
 
-      await handleAgeVerification(page, 1500);
+      await handleAgeVerification(page, 1000);
+      await waitForProductsLoaded(page, 15000);
 
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 350) {
