@@ -43,7 +43,8 @@ function findPriceDeep(obj, depth = 0) {
   return 0;
 }
 
-async function pickMobileRegion(page, fieldLabel, optionValue) {
+// Helper klik dropdown wilayah di modal Desktop/Mobile menggunakan Playwright locator asli
+async function pickRegion(page, fieldLabel, optionValue) {
   try {
     const field = page.locator(`text=/^${fieldLabel}/i`).first();
     await field.click({ timeout: 4000 });
@@ -83,11 +84,10 @@ async function pickMobileRegion(page, fieldLabel, optionValue) {
     ]
   });
 
+  // Gunakan layar Desktop (terbukti stabil & langsung memuat semua produk + pagination)
   const context = await browser.newContext({
-    userAgent: 'Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
-    viewport: { width: 412, height: 915 },
-    isMobile: true,
-    hasTouch: true,
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    viewport: { width: 1366, height: 768 },
     locale: 'id-ID',
     timezoneId: 'Asia/Makassar',
     geolocation: { latitude: -8.5833, longitude: 116.1167 },
@@ -152,48 +152,44 @@ async function pickMobileRegion(page, fieldLabel, optionValue) {
     }
   });
 
-  // TAHAP 1: Buka Beranda Klik Indomaret dulu (di beranda mobile bar lokasi selalu muncul)
-  console.log('Membuka Beranda Klik Indomaret untuk mengatur wilayah...');
-  await page.goto('https://www.klikindomaret.com', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  // TAHAP 1: Buka halaman kategori pertama di Desktop & klik "Jakarta" di sebelah "Area"
+  console.log('Membuka Klik Indomaret Desktop untuk mengubah Area Jakarta -> Kota Mataram...');
+  await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(5000);
 
   try {
-    // Cek apakah modal Cari Lokasi sudah otomatis terbuka atau ada tombol "Kirim ke / Jakarta / Area"
-    let modalReady = await page.locator('text=/Pilih Wilayah/i').isVisible({ timeout: 2000 }).catch(() => false);
+    const jakartaBtn = page.locator('text="Jakarta"').first();
+    if (await jakartaBtn.isVisible({ timeout: 4000 })) {
+      await jakartaBtn.click();
+      console.log('Tombol "Jakarta" diklik, menunggu modal lokasi...');
+      await page.waitForTimeout(2500);
 
-    if (!modalReady) {
-      const areaTrigger = page.locator('text=/Kirim ke|Jakarta|Gambir|Area|Pilih Lokasi/i').first();
-      if (await areaTrigger.isVisible({ timeout: 4000 })) {
-        const txt = await areaTrigger.innerText();
-        console.log(`Mengetuk tombol lokasi: "${txt.trim()}"...`);
-        await areaTrigger.click();
-        await page.waitForTimeout(2000);
-        modalReady = await page.locator('text=/Pilih Wilayah/i').isVisible({ timeout: 3000 }).catch(() => false);
-      }
-    }
+      // Pastikan bagian "Pilih Wilayah" terlihat di dalam modal
+      const pilihWilayahText = page.locator('text=/Pilih Wilayah/i').first();
+      if (await pilihWilayahText.isVisible({ timeout: 3000 })) {
+        await pilihWilayahText.scrollIntoViewIfNeeded().catch(() => {});
+        await page.waitForTimeout(500);
 
-    if (modalReady) {
-      console.log('Modal Pilih Wilayah terbuka, memilih Mataram Timur...');
-      await page.mouse.wheel(0, 200);
-      await page.waitForTimeout(1000);
+        const s1 = await pickRegion(page, 'Provinsi', 'Nusa Tenggara Barat');
+        const s2 = await pickRegion(page, 'Kota', 'Kota Mataram');
+        const s3 = await pickRegion(page, 'Kecamatan', 'Mataram');
+        const s4 = await pickRegion(page, 'Kelurahan', 'Mataram Timur');
+        console.log(`Status pilih wilayah -> Provinsi:${s1}, Kota:${s2}, Kecamatan:${s3}, Kelurahan:${s4}`);
 
-      const s1 = await pickMobileRegion(page, 'Provinsi', 'Nusa Tenggara Barat');
-      const s2 = await pickMobileRegion(page, 'Kota', 'Kota Mataram');
-      const s3 = await pickMobileRegion(page, 'Kecamatan', 'Mataram');
-      const s4 = await pickMobileRegion(page, 'Kelurahan', 'Mataram Timur');
-      console.log(`Status pilih wilayah -> Provinsi:${s1}, Kota:${s2}, Kecamatan:${s3}, Kelurahan:${s4}`);
-
-      const useBtn = page.locator('button:has-text("Gunakan Wilayah")').first();
-      if (await useBtn.isVisible({ timeout: 3000 })) {
-        await useBtn.click();
-        console.log('Tombol "Gunakan Wilayah" diklik! Menunggu sesi wilayah tersimpan...');
-        await page.waitForTimeout(4500);
+        const useBtn = page.locator('button:has-text("Gunakan Wilayah")').first();
+        if (await useBtn.isVisible({ timeout: 3000 })) {
+          await useBtn.click();
+          console.log('Tombol "Gunakan Wilayah" diklik! Menunggu harga Mataram dimuat...');
+          await page.waitForTimeout(4500);
+        }
+      } else {
+        console.log('Teks "Pilih Wilayah" tidak terlihat di modal, simpan screenshot modal...');
       }
     } else {
-      console.log('Modal Pilih Wilayah belum muncul di beranda, cek debug-lokasi.png.');
+      console.log('Teks "Jakarta" tidak ditemukan di header.');
     }
   } catch (e) {
-    console.log('Info wilayah:', e.message);
+    console.log('Info pilih wilayah:', e.message);
   }
 
   await page.screenshot({ path: 'debug-lokasi.png' });
