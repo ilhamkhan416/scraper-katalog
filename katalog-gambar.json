@@ -1,25 +1,25 @@
 [
   {
     "nama": "Kurma Khalas Akram 200g",
-    "harga": 30000,
+    "harga": 37500,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20143686_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Kurma Akram Snack 7X21g",
-    "harga": 27500,
+    "harga": 35000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20144238_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Wong Coco Pudding Blueberry 3X120G",
-    "harga": 14000,
+    "harga": 15000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20140229_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Wong Coco Pudding Mango 3X120G",
-    "harga": 14000,
+    "harga": 15000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20125696_1.jpg",
     "kategori": "Buah Dessert"
   },
@@ -36,123 +36,69 @@
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Prima Rasa Fruit Cocktail 450mL",
-    "harga": 21900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10038354_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
     "nama": "Wong Coco Sari Kelapa Dugan Cocopandan 1000G",
-    "harga": 22500,
+    "harga": 24000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10021003_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Wong Coco Sari Kelapa Cubes Cocopandan 1000G",
-    "harga": 22500,
+    "harga": 24000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10020713_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Wong Coco Sari Kelapa Banded Mix 3X220g",
-    "harga": 16000,
+    "harga": 17000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20144023_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Anggur Red Crimson",
-    "harga": 37500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20131585_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Anggur Black Autumn",
-    "harga": 37500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20131579_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "My Fruit Apel Fuji RRC 800g",
-    "harga": 62900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20109172_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
     "nama": "Apel Cherry",
-    "harga": 37500,
+    "harga": 59900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20129832_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Pear Century Bazaar",
-    "harga": 28800,
+    "harga": 31400,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10019138_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Lengkeng Bangkok",
-    "harga": 40000,
+    "harga": 42900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20131590_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Anggur Red",
-    "harga": 32500,
+    "harga": 58500,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20131584_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Anggur Hijau",
-    "harga": 42500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20131583_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
     "nama": "Anggur Red Globe",
-    "harga": 16000,
+    "harga": 43900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20105619_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Pear Sweet",
-    "harga": 10000,
+    "harga": 13900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20088357_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Jeruk Baby Santang",
-    "harga": 35000,
+    "harga": 40000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20131582_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Durian Monthong Lokal Frozen",
-    "harga": 125900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20118268_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "My Fruit Family Pear Century 800g",
-    "harga": 32900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20117669_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "My Fruit Jeruk Sunkist Navel",
-    "harga": 44900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20097375_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
     "nama": "Lychee Buah RRC",
-    "harga": 45000,
+    "harga": 72900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20003424_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Silky Jelly Blueberi 200g",
-    "harga": 7000,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20142229_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
@@ -204,87 +150,39 @@
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Sayur Tomat Beef Recento 350G",
-    "harga": 17900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126560_1.jpg",
+    "nama": "Cabe Merah Besar 100G",
+    "harga": 10500,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20125016_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Jamur Shimeji Coklat Fresh 150G",
-    "harga": 14500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126614_1.jpg",
+    "nama": "Timun Besar 450G",
+    "harga": 6900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20077576_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Jagung Manis+Kulit 400G",
-    "harga": 7000,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20127053_1.jpg",
+    "nama": "Cabe Hijau Besar 100G",
+    "harga": 5500,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20125036_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Sayur Timun Acar 450G",
-    "harga": 12500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126562_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Jamur Shimeji Putih Fresh 150G",
-    "harga": 14500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126615_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Jagung Acar 250G",
-    "harga": 8500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126572_1.jpg",
+    "nama": "Mushroom Enoki 100G",
+    "harga": 4900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20046748_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Salak Pondoh Manis",
-    "harga": 21500,
+    "harga": 19900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20092920_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Buah Blueberry",
-    "harga": 45000,
+    "harga": 49900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20106372_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Cabe Hijau Keriting 100G",
-    "harga": 8500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126552_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Daun Bawang Seledri (Campur) 200G",
-    "harga": 13900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20127751_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Kacang Panjang Fresh 200G",
-    "harga": 5900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126583_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Sayur Tomat Cherry Manis 250G",
-    "harga": 13500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126557_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Sayur Terong Ungu 250G",
-    "harga": 5900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126564_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Sayur Labu Siam 300G",
-    "harga": 7500,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20126576_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
@@ -307,7 +205,7 @@
   },
   {
     "nama": "Jambu Kristal (Less Seedless)",
-    "harga": 35500,
+    "harga": 33000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20035172_1.jpg",
     "kategori": "Buah Dessert"
   },
@@ -319,38 +217,110 @@
   },
   {
     "nama": "Pisang Cavendish Single 1'S",
-    "harga": 4500,
+    "harga": 5000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20034526_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Buah Naga Merah (Lokal)",
-    "harga": 23000,
+    "harga": 21500,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20044682_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Pisang Cavendish",
-    "harga": 28900,
+    "harga": 33900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10038082_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
+    "nama": "Cabe Paprika Merah 150G",
+    "harga": 36900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20105066_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Kacang Panjang Fresh 200G",
+    "harga": 5500,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20052387_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Sayur Kangkung Fresh",
+    "harga": 3900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20037805_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Sayur Bayam Hijau Fresh 200G",
+    "harga": 3900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20018505_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Asam Tamarind Bangkok",
+    "harga": 59900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20045703_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Sereh Bumbu Fresh 200G",
+    "harga": 6500,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20055320_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
     "nama": "Pear Singo",
-    "harga": 41400,
+    "harga": 40400,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20015608_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
+    "nama": "Sayur Lodeh Fresh",
+    "harga": 11500,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20047949_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Sawi Putih 600G",
+    "harga": 10900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20053049_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Timun Jepang Kiyuri 500G",
+    "harga": 13900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20044847_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
     "nama": "Jeruk Murcot China Wokam Bazaar",
-    "harga": 40500,
+    "harga": 71100,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20056609_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Jeruk Keprok Mandarin Baby Santang",
-    "harga": 40000,
+    "harga": 49400,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10007668_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Sayur Caisim Fresh 200G",
+    "harga": 4500,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20037806_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Jagung Acar 250G",
+    "harga": 11900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20047771_1.jpg",
+    "kategori": "Buah Dessert"
+  },
+  {
+    "nama": "Cabe Paprika Hijau 150G",
+    "harga": 31900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20105067_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
@@ -360,98 +330,74 @@
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Melon (Hydroponics) Rock",
-    "harga": 45400,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20100384_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Jeruk Bali Manis",
-    "harga": 29900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10003320_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
-    "nama": "Sirsak Buah",
-    "harga": 16600,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10038020_1.jpg",
+    "nama": "Selada Keriting Fresh",
+    "harga": 19900,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20018501_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Melon Rock (Merah & Manis)",
-    "harga": 33000,
+    "harga": 29200,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10013548_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Nanas Honi Crown",
-    "harga": 41500,
+    "harga": 40000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20028354_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Melon Sky (Daging Putih)",
-    "harga": 30700,
+    "harga": 33000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10002619_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Belimbing Buah",
-    "harga": 27900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10037994_1.jpg",
+    "nama": "Pepaya California",
+    "harga": 12000,
+    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10030571_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Semangka Merah & Tanpa Biji",
-    "harga": 74000,
+    "harga": 80000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10004031_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Apel Sweet Gala",
-    "harga": 49400,
+    "harga": 67400,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10003752_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Jeruk Siam Hijau Segar Manis Lokal",
-    "harga": 20900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20090049_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
     "nama": "Kiwi Fruit Gold",
-    "harga": 16500,
+    "harga": 14900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20069674_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
-    "nama": "Jeruk Medan",
-    "harga": 31900,
-    "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10038031_1.jpg",
-    "kategori": "Buah Dessert"
-  },
-  {
     "nama": "Jeruk Murcot",
-    "harga": 10000,
+    "harga": 11500,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20087711_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Apel Merah Manis",
-    "harga": 9000,
+    "harga": 12000,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/20081467_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Mangga Harum Manis",
-    "harga": 19700,
+    "harga": 15200,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10038011_1.jpg",
     "kategori": "Buah Dessert"
   },
   {
     "nama": "Strawberry Fresh",
-    "harga": 23500,
+    "harga": 22900,
     "gambar": "https://cdn-klik.klikindomaret.com/klik-catalog/product/10008251_1.jpg",
     "kategori": "Buah Dessert"
   },
