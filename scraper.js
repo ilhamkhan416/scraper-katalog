@@ -1,13 +1,30 @@
 const { chromium } = require('playwright-extra');
 const stealth = require('puppeteer-extra-plugin-stealth')();
 const fs = require('fs');
+const path = require('path');
 
 chromium.use(stealth);
 
-// Hapus otomatis file lama sebelum mulai agar selalu diganti dengan hasil terbaru
-['katalog-gambar.json', 'debug.png', 'debug-lokasi.png', 'debug-lokasi.jpg'].forEach((file) => {
+// Hapus file debug sementara agar tidak menumpuk
+['debug.png', 'debug-lokasi.png', 'debug-lokasi.jpg'].forEach((file) => {
   if (fs.existsSync(file)) fs.unlinkSync(file);
 });
+
+// Tentukan nama file otomatis berikutnya (1.json, 2.json, 3.json, dst.) di folder "hasil"
+function getNextOutputFile() {
+  const dir = 'hasil';
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const existing = fs
+    .readdirSync(dir)
+    .map((f) => f.match(/^(\d+)\.json$/))
+    .filter(Boolean)
+    .map((m) => parseInt(m[1], 10));
+
+  const nextNum = existing.length > 0 ? Math.max(...existing) + 1 : 1;
+  return path.join(dir, `${nextNum}.json`);
+}
 
 function formatCategoryFromUrl(urlStr) {
   try {
@@ -62,6 +79,9 @@ function findPriceDeep(obj, depth = 0) {
     process.exit(1);
   }
 
+  const outputFile = getNextOutputFile();
+  console.log(`Target penyimpanan run ini: ${outputFile}`);
+
   const browser = await chromium.launch({
     headless: true,
     args: [
@@ -71,7 +91,6 @@ function findPriceDeep(obj, depth = 0) {
     ]
   });
 
-  // Set koordinat GPS tepat di Mataram (Kebon Jaya / Mataram Timur) + izin lokasi aktif
   const context = await browser.newContext({
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     viewport: { width: 1366, height: 768 },
@@ -139,7 +158,7 @@ function findPriceDeep(obj, depth = 0) {
     }
   });
 
-  // TAHAP 1: Klik "Jakarta" -> Klik "Pilih Lokasi" -> Klik "Gunakan lokasi saat ini"
+  // TAHAP 1: Atur lokasi GPS ke Mataram
   console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> GPS Mataram...');
   await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(5000);
@@ -148,31 +167,25 @@ function findPriceDeep(obj, depth = 0) {
     const jakartaBtn = page.locator('text="Jakarta"').first();
     if (await jakartaBtn.isVisible({ timeout: 4000 })) {
       await jakartaBtn.click({ force: true });
-      console.log('1. Tombol "Jakarta" diklik...');
       await page.waitForTimeout(2000);
 
       const pilihLokasiBtn = page.locator('text="Pilih Lokasi"').first();
       if (await pilihLokasiBtn.isVisible({ timeout: 3000 })) {
         await pilihLokasiBtn.click({ force: true });
-        console.log('2. Tombol "Pilih Lokasi" diklik...');
         await page.waitForTimeout(2000);
       }
 
       const gpsBtn = page.locator('text="Gunakan lokasi saat ini"').first();
       if (await gpsBtn.isVisible({ timeout: 4000 })) {
         await gpsBtn.click({ force: true });
-        console.log('3. Tombol "Gunakan lokasi saat ini" diklik! Menunggu reload area Mataram...');
+        console.log('Lokasi GPS Mataram aktif! Menunggu reload area...');
         await page.waitForTimeout(5000);
-      } else {
-        console.log('Tombol "Gunakan lokasi saat ini" tidak ditemukan.');
       }
     }
   } catch (e) {
     console.log('Info lokasi GPS:', e.message);
   }
 
-  // Simpan screenshot debug-lokasi.png terbaru untuk memastikan Area berubah ke Mataram/Kebon Jaya
-  await page.screenshot({ path: 'debug-lokasi.png' });
   isReadyToCollect = true;
 
   // TAHAP 2: Ambil semua kategori & halaman
@@ -289,8 +302,8 @@ function findPriceDeep(obj, depth = 0) {
   }
 
   const finalResults = Array.from(productMap.values());
-  fs.writeFileSync('katalog-gambar.json', JSON.stringify(finalResults, null, 2));
-  console.log(`\nSelesai! Total ${finalResults.length} produk tersimpan ke katalog-gambar.json`);
+  fs.writeFileSync(outputFile, JSON.stringify(finalResults, null, 2));
+  console.log(`\nSelesai! Total ${finalResults.length} produk tersimpan ke ${outputFile}`);
 
   await browser.close();
 })();
