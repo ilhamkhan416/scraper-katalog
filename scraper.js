@@ -43,6 +43,52 @@ function findPriceDeep(obj, depth = 0) {
   return 0;
 }
 
+// Helper untuk klik field wilayah (Provinsi/Kota/Kecamatan/Kelurahan) lalu pilih opsinya
+async function selectRegionField(page, labelText, optionText) {
+  // Klik kotak dropdown berdasarkan label di atasnya
+  const opened = await page.evaluate((lbl) => {
+    const allElements = Array.from(document.querySelectorAll('label, span, div, p'));
+    const labelEl = allElements.find((el) => {
+      if (el.children.length > 0) return false;
+      const t = (el.innerText || '').replace('*', '').trim();
+      return t.toLowerCase() === lbl.toLowerCase();
+    });
+
+    if (labelEl) {
+      // Cari elemen pembungkus input/select terdekat dan klik
+      const box = labelEl.closest('div[class*="select"], div[class*="input"], div[class*="field"], div') || labelEl.parentElement;
+      if (box) {
+        box.click();
+        return true;
+      }
+    }
+    return false;
+  }, labelText);
+
+  if (!opened) return false;
+  await page.waitForTimeout(1500);
+
+  // Klik opsi wilayah yang sesuai di daftar dropdown yang muncul
+  const picked = await page.evaluate((opt) => {
+    const candidates = Array.from(document.querySelectorAll('li, div, span, option, button'));
+    const target = candidates.find((el) => {
+      if (el.children.length > 1) return false;
+      const t = (el.innerText || '').trim();
+      const rect = el.getBoundingClientRect();
+      return t.toLowerCase() === opt.toLowerCase() && rect.height > 15 && rect.width > 50;
+    });
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant', block: 'center' });
+      target.click();
+      return true;
+    }
+    return false;
+  }, optionText);
+
+  await page.waitForTimeout(1500);
+  return picked;
+}
+
 (async () => {
   const urls = [];
   for (let i = 1; i <= 10; i++) {
@@ -133,57 +179,56 @@ function findPriceDeep(obj, depth = 0) {
     }
   });
 
-  console.log('Membuka Klik Indomaret untuk mengatur alamat ke Mataram...');
+  // TAHAP 1: Buka halaman dan klik "Area Jakarta" -> Pilih Wilayah Mataram Timur
+  console.log('Membuka Klik Indomaret untuk memilih wilayah Kota Mataram...');
   await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(5000);
 
   try {
-    const locClicked = await page.evaluate(() => {
-      const candidates = Array.from(document.querySelectorAll('button, div, span, a'));
-      const target = candidates.find((el) => {
+    // Klik tombol "Area Jakarta" di bawah logo Klik Indomaret
+    const areaClicked = await page.evaluate(() => {
+      const candidates = Array.from(document.querySelectorAll('div, span, button, a'));
+      const areaBtn = candidates.find((el) => {
         const txt = (el.innerText || '').trim();
         const rect = el.getBoundingClientRect();
-        return rect.top < 140 && rect.height > 15 && rect.height < 70 &&
-               /(Jakarta|Kirim ke|Pilih Alamat|Lokasi|Gambir|Menteng)/i.test(txt);
+        return rect.top > 50 && rect.top < 180 && /Area\s+Jakarta/i.test(txt);
       });
-      if (target) {
-        target.click();
-        return target.innerText.trim();
+      if (areaBtn) {
+        areaBtn.click();
+        return true;
       }
-      return null;
+      return false;
     });
 
-    if (locClicked) {
-      console.log(`Menemukan tombol lokasi ("${locClicked}"), mencoba ganti ke Mataram...`);
+    if (areaClicked) {
+      console.log('Modal Cari Lokasi terbuka, memilih dropdown wilayah...');
       await page.waitForTimeout(2000);
 
-      const inputBox = page.locator('input:visible').first();
-      if (await inputBox.isVisible({ timeout: 3000 })) {
-        await inputBox.fill('Mataram');
-        await page.waitForTimeout(2500);
+      const s1 = await selectRegionField(page, 'Provinsi', 'Nusa Tenggara Barat');
+      const s2 = await selectRegionField(page, 'Kota', 'Kota Mataram');
+      const s3 = await selectRegionField(page, 'Kecamatan', 'Mataram');
+      const s4 = await selectRegionField(page, 'Kelurahan', 'Mataram Timur');
+      console.log(`Status pilih wilayah -> Provinsi:${s1}, Kota:${s2}, Kecamatan:${s3}, Kelurahan:${s4}`);
 
-        const suggestion = page.locator('text=/Mataram/i').nth(1);
-        if (await suggestion.isVisible({ timeout: 3000 })) {
-          await suggestion.click();
-          await page.waitForTimeout(2000);
-        }
-
-        const confirmBtn = page.locator('button:has-text("Pilih"), button:has-text("Simpan"), button:has-text("Gunakan"), button:has-text("Konfirmasi")').first();
-        if (await confirmBtn.isVisible({ timeout: 2000 })) {
-          await confirmBtn.click();
-          await page.waitForTimeout(3000);
-        }
+      // Klik tombol biru "Gunakan Wilayah"
+      const useBtn = page.locator('button:has-text("Gunakan Wilayah")').first();
+      if (await useBtn.isVisible({ timeout: 3000 })) {
+        await useBtn.click();
+        console.log('Tombol "Gunakan Wilayah" diklik! Menunggu harga wilayah Mataram dimuat...');
+        await page.waitForTimeout(4500);
       }
     } else {
-      console.log('Tombol lokasi di header tidak ditemukan.');
+      console.log('Tombol "Area Jakarta" tidak ditemukan.');
     }
   } catch (e) {
-    console.log('Info pengaturan lokasi:', e.message);
+    console.log('Error saat memilih wilayah:', e.message);
   }
 
+  // Simpan screenshot untuk memastikan di header sudah berubah jadi "Area Kota Mataram"
   await page.screenshot({ path: 'debug-lokasi.png' });
   isReadyToCollect = true;
 
+  // TAHAP 2: Mulai scrape semua kategori & halaman dengan harga Mataram
   for (let i = 0; i < urls.length; i++) {
     const currentUrl = urls[i];
     activeCategory = formatCategoryFromUrl(currentUrl);
