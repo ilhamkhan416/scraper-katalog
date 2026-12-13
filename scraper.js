@@ -4,6 +4,11 @@ const fs = require('fs');
 
 chromium.use(stealth);
 
+// Hapus otomatis file hasil & screenshot lama sebelum mulai agar selalu bersih
+['katalog-gambar.json', 'debug.png', 'debug-lokasi.png'].forEach((file) => {
+  if (fs.existsSync(file)) fs.unlinkSync(file);
+});
+
 function formatCategoryFromUrl(urlStr) {
   try {
     const pathname = new URL(urlStr).pathname;
@@ -43,7 +48,6 @@ function findPriceDeep(obj, depth = 0) {
   return 0;
 }
 
-// Helper klik dropdown wilayah di modal Desktop/Mobile menggunakan Playwright locator asli
 async function pickRegion(page, fieldLabel, optionValue) {
   try {
     const field = page.locator(`text=/^${fieldLabel}/i`).first();
@@ -84,7 +88,6 @@ async function pickRegion(page, fieldLabel, optionValue) {
     ]
   });
 
-  // Gunakan layar Desktop (terbukti stabil & langsung memuat semua produk + pagination)
   const context = await browser.newContext({
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     viewport: { width: 1366, height: 768 },
@@ -152,8 +155,8 @@ async function pickRegion(page, fieldLabel, optionValue) {
     }
   });
 
-  // TAHAP 1: Buka halaman kategori pertama di Desktop & klik "Jakarta" di sebelah "Area"
-  console.log('Membuka Klik Indomaret Desktop untuk mengubah Area Jakarta -> Kota Mataram...');
+  // TAHAP 1: Klik "Jakarta" -> Klik "Pilih Lokasi" -> Pilih Wilayah Mataram Timur
+  console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> Kota Mataram...');
   await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(5000);
 
@@ -161,10 +164,17 @@ async function pickRegion(page, fieldLabel, optionValue) {
     const jakartaBtn = page.locator('text="Jakarta"').first();
     if (await jakartaBtn.isVisible({ timeout: 4000 })) {
       await jakartaBtn.click();
-      console.log('Tombol "Jakarta" diklik, menunggu modal lokasi...');
-      await page.waitForTimeout(2500);
+      console.log('1. Tombol "Jakarta" diklik...');
+      await page.waitForTimeout(2000);
 
-      // Pastikan bagian "Pilih Wilayah" terlihat di dalam modal
+      // Klik tombol "Pilih Lokasi" di dalam modal Alamat Pengiriman
+      const pilihLokasiBtn = page.locator('text="Pilih Lokasi"').first();
+      if (await pilihLokasiBtn.isVisible({ timeout: 3000 })) {
+        await pilihLokasiBtn.click();
+        console.log('2. Tombol "Pilih Lokasi" diklik...');
+        await page.waitForTimeout(2000);
+      }
+
       const pilihWilayahText = page.locator('text=/Pilih Wilayah/i').first();
       if (await pilihWilayahText.isVisible({ timeout: 3000 })) {
         await pilihWilayahText.scrollIntoViewIfNeeded().catch(() => {});
@@ -174,25 +184,22 @@ async function pickRegion(page, fieldLabel, optionValue) {
         const s2 = await pickRegion(page, 'Kota', 'Kota Mataram');
         const s3 = await pickRegion(page, 'Kecamatan', 'Mataram');
         const s4 = await pickRegion(page, 'Kelurahan', 'Mataram Timur');
-        console.log(`Status pilih wilayah -> Provinsi:${s1}, Kota:${s2}, Kecamatan:${s3}, Kelurahan:${s4}`);
+        console.log(`3. Status pilih wilayah -> Provinsi:${s1}, Kota:${s2}, Kecamatan:${s3}, Kelurahan:${s4}`);
 
         const useBtn = page.locator('button:has-text("Gunakan Wilayah")').first();
         if (await useBtn.isVisible({ timeout: 3000 })) {
           await useBtn.click();
-          console.log('Tombol "Gunakan Wilayah" diklik! Menunggu harga Mataram dimuat...');
+          console.log('4. Tombol "Gunakan Wilayah" diklik! Menunggu harga Mataram dimuat...');
           await page.waitForTimeout(4500);
         }
       } else {
-        console.log('Teks "Pilih Wilayah" tidak terlihat di modal, simpan screenshot modal...');
+        console.log('Form Pilih Wilayah belum terbuka.');
       }
-    } else {
-      console.log('Teks "Jakarta" tidak ditemukan di header.');
     }
   } catch (e) {
     console.log('Info pilih wilayah:', e.message);
   }
 
-  await page.screenshot({ path: 'debug-lokasi.png' });
   isReadyToCollect = true;
 
   // TAHAP 2: Ambil semua kategori & halaman
