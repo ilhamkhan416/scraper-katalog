@@ -28,8 +28,17 @@ function getNextOutputFile() {
 
 function formatCategoryFromUrl(urlStr) {
   try {
-    const pathname = new URL(urlStr).pathname;
-    const segments = pathname.split('/').filter(Boolean);
+    const parsed = new URL(urlStr);
+    // Jika link adalah halaman pencarian (?keyword=rokok), ambil nama dari parameter keyword
+    const keyword = parsed.searchParams.get('keyword');
+    if (keyword) {
+      return keyword
+        .replace(/[-_+]+/g, ' ')
+        .trim()
+        .replace(/\b\w/g, (char) => char.toUpperCase());
+    }
+
+    const segments = parsed.pathname.split('/').filter(Boolean);
     const lastSegment = segments[segments.length - 1] || 'Umum';
     return lastSegment
       .replace(/[-_]+/g, ' ')
@@ -63,6 +72,20 @@ function findPriceDeep(obj, depth = 0) {
     }
   }
   return 0;
+}
+
+// Helper untuk menutup popup verifikasi usia 21+ ("Setuju dan Lanjutkan") jika muncul
+async function handleAgeVerification(page) {
+  try {
+    const agreeBtn = page.locator('button:has-text("Setuju dan Lanjutkan"), text="Setuju dan Lanjutkan"').first();
+    if (await agreeBtn.isVisible({ timeout: 2500 })) {
+      await agreeBtn.click({ force: true });
+      console.log('Popup usia 21+ disetujui ("Setuju dan Lanjutkan" diklik).');
+      await page.waitForTimeout(2500);
+      return true;
+    }
+  } catch (e) {}
+  return false;
 }
 
 (async () => {
@@ -161,7 +184,10 @@ function findPriceDeep(obj, depth = 0) {
   // TAHAP 1: Atur lokasi GPS ke Mataram
   console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> GPS Mataram...');
   await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(5000);
+  await page.waitForTimeout(4500);
+
+  // Tutup popup usia 21+ terlebih dahulu jika langsung muncul di halaman awal
+  await handleAgeVerification(page);
 
   try {
     const jakartaBtn = page.locator('text="Jakarta"').first();
@@ -188,21 +214,23 @@ function findPriceDeep(obj, depth = 0) {
 
   isReadyToCollect = true;
 
-  // TAHAP 2: Ambil semua kategori & halaman
+  // TAHAP 2: Ambil semua kategori / hasil pencarian & halaman
   for (let i = 0; i < urls.length; i++) {
     const currentUrl = urls[i];
     activeCategory = formatCategoryFromUrl(currentUrl);
 
-    console.log(`\n[${i + 1}/${urls.length}] Membuka kategori "${activeCategory}": ${currentUrl}`);
+    console.log(`\n[${i + 1}/${urls.length}] Membuka "${activeCategory}": ${currentUrl}`);
     await page.goto(currentUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(4500);
-    await page.keyboard.press('Escape').catch(() => {});
+    await page.waitForTimeout(4000);
+
+    // Cek ulang popup usia 21+ setiap berpindah link (penting untuk halaman rokok)
+    await handleAgeVerification(page);
 
     const pageHeading = await page.evaluate(() => {
       const h1 = document.querySelector('h1');
       return h1 ? h1.innerText.trim() : '';
     });
-    if (pageHeading && pageHeading.length > 2 && pageHeading.length < 50) {
+    if (pageHeading && pageHeading.length > 2 && pageHeading.length < 50 && !/hasil pencarian/i.test(pageHeading)) {
       activeCategory = pageHeading;
     }
 
@@ -293,7 +321,7 @@ function findPriceDeep(obj, depth = 0) {
       }, nextNum);
 
       if (!hasNext) {
-        console.log(`  -> Sudah sampai halaman terakhir kategori ini.`);
+        console.log(`  -> Sudah sampai halaman terakhir.`);
         break;
       }
 
