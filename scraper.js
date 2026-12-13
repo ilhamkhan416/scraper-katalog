@@ -25,21 +25,20 @@ function getNextOutputFile() {
   return path.join(dir, `${nextNum}.json`);
 }
 
-function cleanTargetUrl(urlStr) {
-  try {
-    const parsed = new URL(urlStr);
-    parsed.searchParams.delete('srsltid');
-    return parsed.toString();
-  } catch (e) {
-    return urlStr;
-  }
-}
-
 function formatCategoryFromUrl(urlStr) {
   try {
     const parsed = new URL(urlStr);
-    const keyword = parsed.searchParams.get('keyword');
+    const keyword = (parsed.searchParams.get('keyword') || '').toLowerCase();
     if (keyword) {
+      // Kelompokkan otomatis merek-merek rokok ke dalam kategori "Rokok"
+      const cigaretteKeywords = [
+        'rokok', 'sampoerna', 'djarum', 'gudang garam', 'surya', 'marlboro',
+        'camel', 'esse', 'dunhill', 'dji sam soe', 'clas mild', 'la bold',
+        'la lights', 'magnum', 'juara', 'bentoel', 'country', 'twizz', 'evolution'
+      ];
+      if (cigaretteKeywords.some((c) => keyword.includes(c))) {
+        return 'Rokok';
+      }
       return keyword
         .replace(/[-_+]+/g, ' ')
         .trim()
@@ -81,7 +80,7 @@ function findPriceDeep(obj, depth = 0) {
   return 0;
 }
 
-async function handleAgeVerification(page, waitMs = 6000) {
+async function handleAgeVerification(page, waitMs = 4000) {
   try {
     const agreeBtn = page.locator('button:has-text("Setuju dan Lanjutkan"), text=/Setuju dan Lanjutkan/i').first();
     if (await agreeBtn.isVisible({ timeout: waitMs })) {
@@ -94,8 +93,7 @@ async function handleAgeVerification(page, waitMs = 6000) {
   return false;
 }
 
-// Tunggu sampai skeleton abu-abu hilang dan harga produk ("Rp") muncul di layar
-async function waitForProductsLoaded(page, maxWaitMs = 20000) {
+async function waitForProductsLoaded(page, maxWaitMs = 15000) {
   try {
     await page.waitForFunction(
       () => /Rp\s?[\d.]+/.test(document.body.innerText || ''),
@@ -104,7 +102,6 @@ async function waitForProductsLoaded(page, maxWaitMs = 20000) {
     await page.waitForTimeout(1500);
     return true;
   } catch (e) {
-    console.log('Peringatan: Produk belum selesai loading setelah 20 detik.');
     return false;
   }
 }
@@ -114,7 +111,7 @@ async function waitForProductsLoaded(page, maxWaitMs = 20000) {
   for (let i = 1; i <= 10; i++) {
     const val = (process.env[`URL_${i}`] || '').trim();
     if (val && val.startsWith('http')) {
-      urls.push(cleanTargetUrl(val));
+      urls.push(val);
     }
   }
 
@@ -248,10 +245,8 @@ async function waitForProductsLoaded(page, maxWaitMs = 20000) {
     });
     await page.waitForTimeout(3000);
 
-    await handleAgeVerification(page, 6000);
-
-    // Tunggu sampai skeleton loading selesai dan harga produk muncul
-    await waitForProductsLoaded(page, 20000);
+    await handleAgeVerification(page, 4000);
+    await waitForProductsLoaded(page, 15000);
 
     if (i === 0) {
       await page.screenshot({ path: 'debug-lokasi.png' });
@@ -261,7 +256,7 @@ async function waitForProductsLoaded(page, maxWaitMs = 20000) {
       const h1 = document.querySelector('h1');
       return h1 ? h1.innerText.trim() : '';
     });
-    if (pageHeading && pageHeading.length > 2 && pageHeading.length < 50 && !/hasil pencarian/i.test(pageHeading)) {
+    if (pageHeading && pageHeading.length > 2 && pageHeading.length < 50 && !/hasil pencarian/i.test(pageHeading) && activeCategory !== 'Rokok') {
       activeCategory = pageHeading;
     }
 
@@ -269,7 +264,7 @@ async function waitForProductsLoaded(page, maxWaitMs = 20000) {
       const beforeCount = productMap.size;
 
       await handleAgeVerification(page, 1000);
-      await waitForProductsLoaded(page, 15000);
+      await waitForProductsLoaded(page, 10000);
 
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 350) {
