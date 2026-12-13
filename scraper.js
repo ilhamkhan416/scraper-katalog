@@ -48,29 +48,23 @@ function findPriceDeep(obj, depth = 0) {
   return 0;
 }
 
-async function pickRegion(page, fieldLabel, optionValue) {
+// Helper: klik kotak "Please choose" yang muncul berurutan, lalu pilih opsi wilayahnya
+async function selectPleaseChoose(page, stepName, optionValue) {
   try {
-    const selectIdx = { Provinsi: 0, Kota: 1, Kecamatan: 2, Kelurahan: 3 }[fieldLabel] ?? 0;
-    const selects = page.locator('select:visible');
-    if ((await selects.count()) > selectIdx) {
-      await selects.nth(selectIdx).selectOption({ label: optionValue });
-      await page.waitForTimeout(1500);
-      return true;
-    }
-
-    const placeholderRegex = new RegExp(`Pilih ${fieldLabel}|${fieldLabel}`, 'i');
-    const trigger = page.locator(`text=${placeholderRegex}`).last();
-    await trigger.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-    await trigger.click({ force: true, timeout: 4000 });
+    // 1. Klik kotak dropdown "Please choose" yang sedang tampil
+    const chooseBox = page.locator('text="Please choose"').last();
+    await chooseBox.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+    await chooseBox.click({ force: true, timeout: 4000 });
     await page.waitForTimeout(1500);
 
+    // 2. Pilih opsi wilayah dari daftar yang terbuka (misal "Nusa Tenggara Barat")
     const option = page.locator(`text=/^${optionValue}$/i`).last();
     await option.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
     await option.click({ force: true, timeout: 4000 });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(1800);
     return true;
   } catch (e) {
-    console.log(`Gagal pilih ${fieldLabel} -> ${optionValue}: ${e.message.split('\n')[0]}`);
+    console.log(`Gagal pilih ${stepName} -> ${optionValue}: ${e.message.split('\n')[0]}`);
     return false;
   }
 }
@@ -165,7 +159,7 @@ async function pickRegion(page, fieldLabel, optionValue) {
     }
   });
 
-  // TAHAP 1: Klik "Jakarta" -> Klik "Pilih Lokasi" -> Pilih Wilayah Mataram Timur
+  // TAHAP 1: Klik "Jakarta" -> "Pilih Lokasi" -> 4x klik "Please choose" berurutan
   console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> Kota Mataram...');
   await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(5000);
@@ -184,32 +178,24 @@ async function pickRegion(page, fieldLabel, optionValue) {
         await page.waitForTimeout(2500);
       }
 
-      const pilihWilayahText = page.locator('text=/Pilih Wilayah/i').first();
-      if (await pilihWilayahText.isVisible({ timeout: 3000 })) {
-        await pilihWilayahText.scrollIntoViewIfNeeded().catch(() => {});
-        await page.waitForTimeout(500);
+      const s1 = await selectPleaseChoose(page, 'Provinsi', 'Nusa Tenggara Barat');
+      const s2 = await selectPleaseChoose(page, 'Kota', 'Kota Mataram');
+      const s3 = await selectPleaseChoose(page, 'Kecamatan', 'Mataram');
+      const s4 = await selectPleaseChoose(page, 'Kelurahan', 'Mataram Timur');
+      console.log(`3. Status pilih wilayah -> Provinsi:${s1}, Kota:${s2}, Kecamatan:${s3}, Kelurahan:${s4}`);
 
-        const s1 = await pickRegion(page, 'Provinsi', 'Nusa Tenggara Barat');
-        const s2 = await pickRegion(page, 'Kota', 'Kota Mataram');
-        const s3 = await pickRegion(page, 'Kecamatan', 'Mataram');
-        const s4 = await pickRegion(page, 'Kelurahan', 'Mataram Timur');
-        console.log(`3. Status pilih wilayah -> Provinsi:${s1}, Kota:${s2}, Kecamatan:${s3}, Kelurahan:${s4}`);
-
-        const useBtn = page.locator('button:has-text("Gunakan Wilayah")').first();
-        if (await useBtn.isVisible({ timeout: 3000 })) {
-          await useBtn.click({ force: true });
-          console.log('4. Tombol "Gunakan Wilayah" diklik! Menunggu harga Mataram dimuat...');
-          await page.waitForTimeout(4500);
-        }
-      } else {
-        console.log('Form Pilih Wilayah belum terbuka.');
+      const useBtn = page.locator('button:has-text("Gunakan Wilayah")').first();
+      if (await useBtn.isVisible({ timeout: 3000 })) {
+        await useBtn.click({ force: true });
+        console.log('4. Tombol "Gunakan Wilayah" diklik! Menunggu harga Mataram dimuat...');
+        await page.waitForTimeout(4500);
       }
     }
   } catch (e) {
     console.log('Info pilih wilayah:', e.message);
   }
 
-  // Simpan screenshot debug-lokasi.png terbaru setelah proses pemilihan wilayah
+  // Simpan screenshot debug-lokasi.png terbaru setelah pemilihan wilayah selesai
   await page.screenshot({ path: 'debug-lokasi.png' });
   isReadyToCollect = true;
 
