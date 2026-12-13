@@ -4,43 +4,43 @@ on:
   workflow_dispatch:
     inputs:
       url_1:
-        description: 'Link Halaman 1 (Wajib)'
+        description: 'Link Kategori 1 (Wajib)'
         required: true
         type: string
       url_2:
-        description: 'Link Halaman 2 (Opsional)'
+        description: 'Link Kategori 2 (Opsional)'
         required: false
         type: string
       url_3:
-        description: 'Link Halaman 3 (Opsional)'
+        description: 'Link Kategori 3 (Opsional)'
         required: false
         type: string
       url_4:
-        description: 'Link Halaman 4 (Opsional)'
+        description: 'Link Kategori 4 (Opsional)'
         required: false
         type: string
       url_5:
-        description: 'Link Halaman 5 (Opsional)'
+        description: 'Link Kategori 5 (Opsional)'
         required: false
         type: string
       url_6:
-        description: 'Link Halaman 6 (Opsional)'
+        description: 'Link Kategori 6 (Opsional)'
         required: false
         type: string
       url_7:
-        description: 'Link Halaman 7 (Opsional)'
+        description: 'Link Kategori 7 (Opsional)'
         required: false
         type: string
       url_8:
-        description: 'Link Halaman 8 (Opsional)'
+        description: 'Link Kategori 8 (Opsional)'
         required: false
         type: string
       url_9:
-        description: 'Link Halaman 9 (Opsional)'
+        description: 'Link Kategori 9 (Opsional)'
         required: false
         type: string
       url_10:
-        description: 'Link Halaman 10 (Opsional)'
+        description: 'Link Kategori 10 (Opsional)'
         required: false
         type: string
 
@@ -83,7 +83,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -f katalog-gambar.json
+          git add -f katalog-gambar.json debug-lokasi.png 2>/dev/null || true
           if [ -n "$(git status --porcelain)" ]; then
             git commit -m "Update katalog gambar"
             git push
