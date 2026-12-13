@@ -29,7 +29,6 @@ function getNextOutputFile() {
 function formatCategoryFromUrl(urlStr) {
   try {
     const parsed = new URL(urlStr);
-    // Jika link adalah halaman pencarian (?keyword=rokok), ambil nama dari parameter keyword
     const keyword = parsed.searchParams.get('keyword');
     if (keyword) {
       return keyword
@@ -74,14 +73,14 @@ function findPriceDeep(obj, depth = 0) {
   return 0;
 }
 
-// Helper untuk menutup popup verifikasi usia 21+ ("Setuju dan Lanjutkan") jika muncul
-async function handleAgeVerification(page) {
+// Helper tangguh untuk menutup popup verifikasi usia 21+ ("Setuju dan Lanjutkan")
+async function handleAgeVerification(page, waitMs = 5000) {
   try {
-    const agreeBtn = page.locator('button:has-text("Setuju dan Lanjutkan"), text="Setuju dan Lanjutkan"').first();
-    if (await agreeBtn.isVisible({ timeout: 2500 })) {
+    const agreeBtn = page.getByText('Setuju dan Lanjutkan', { exact: false }).first();
+    if (await agreeBtn.isVisible({ timeout: waitMs })) {
       await agreeBtn.click({ force: true });
       console.log('Popup usia 21+ disetujui ("Setuju dan Lanjutkan" diklik).');
-      await page.waitForTimeout(2500);
+      await page.waitForTimeout(3500);
       return true;
     }
   } catch (e) {}
@@ -181,13 +180,10 @@ async function handleAgeVerification(page) {
     }
   });
 
-  // TAHAP 1: Atur lokasi GPS ke Mataram
+  // TAHAP 1: Buka beranda dulu untuk setting GPS Mataram agar tidak terhalang popup 21+
   console.log('Membuka Klik Indomaret untuk mengubah Area Jakarta -> GPS Mataram...');
-  await page.goto(urls[0], { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.goto('https://www.klikindomaret.com', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(4500);
-
-  // Tutup popup usia 21+ terlebih dahulu jika langsung muncul di halaman awal
-  await handleAgeVerification(page);
 
   try {
     const jakartaBtn = page.locator('text="Jakarta"').first();
@@ -221,10 +217,10 @@ async function handleAgeVerification(page) {
 
     console.log(`\n[${i + 1}/${urls.length}] Membuka "${activeCategory}": ${currentUrl}`);
     await page.goto(currentUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(4500);
 
-    // Cek ulang popup usia 21+ setiap berpindah link (penting untuk halaman rokok)
-    await handleAgeVerification(page);
+    // Setujui popup usia 21+ jika muncul pada halaman rokok / dewasa
+    await handleAgeVerification(page, 6000);
 
     const pageHeading = await page.evaluate(() => {
       const h1 = document.querySelector('h1');
@@ -236,6 +232,9 @@ async function handleAgeVerification(page) {
 
     for (let pageNum = 1; pageNum <= 10; pageNum++) {
       const beforeCount = productMap.size;
+
+      // Pastikan tidak ada popup 21+ yang masih menghalangi sebelum scroll
+      await handleAgeVerification(page, 1500);
 
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 350) {
